@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>影库 · Mac 影视聚合播放器</title>
+<meta name="description" content="影库：Mac 桌面影视聚合播放器。多源并行检索、HLS 原生播放、边下边放、离线下载。免费下载。" />
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#12161f; --card:#161b26; --card2:#1d2431;
+    --text:#e8ecf3; --dim:#98a2b3; --accent:#ff6a3d; --accent2:#4f8cff;
+    --ok:#3ddc84; --line:#232b3a; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:radial-gradient(1200px 700px at 18% -10%,#1a2233 0%,var(--bg) 58%);
+    color:var(--text);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.top{display:flex;align-items:center;gap:14px;padding:22px 0}
+  .brand{font-weight:800;font-size:20px;letter-spacing:.14em;color:var(--accent)}
+  .signature{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(232,236,243,.34);
+    padding-left:12px;border-left:1px solid rgba(255,255,255,.12)}
+  .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(135deg,#1b2334 0%,#12161f 62%);padding:44px 38px;margin-top:10px}
+  .hero-mark{position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    font:800 clamp(40px,7vw,86px)/1 "Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.06);
+    white-space:nowrap;pointer-events:none;user-select:none}
+  .kicker{color:var(--accent);font-size:12px;letter-spacing:.22em;font-weight:700}
+  h1{margin:10px 0 10px;font-size:clamp(28px,4.4vw,44px);line-height:1.2}
+  .lead{color:var(--dim);max-width:620px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;
+    background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
+  .meta{color:var(--dim);font-size:12.5px;margin-top:14px}
+  .meta code{background:#0b0d12;padding:2px 6px;border-radius:6px;color:var(--accent)}
+  section{margin:46px 0}
+  h2{font-size:20px;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .feat b{display:block;margin-bottom:6px}
+  .feat span{color:var(--dim);font-size:13.5px}
+  .shots{display:grid;grid-template-columns:1fr;gap:16px}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#05070a}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{color:var(--dim);font-size:12.5px;padding:9px 14px;border-top:1px solid var(--line)}
+  ol.steps{padding-left:22px;color:var(--dim)}
+  ol.steps li{margin:8px 0}
+  code.cmd{display:block;background:#05070a;border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;color:#d6deea;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:8px 0;overflow-x:auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--dim);margin:10px 0 0}
+  footer{margin:56px 0 40px;color:var(--dim);font-size:12.5px;text-align:center}
+  .divider{display:flex;align-items:center;gap:14px;color:rgba(232,236,243,.3);margin:40px 0 8px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
+  .divider span{font:600 10.5px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.5em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">影库</div>
+    <div class="signature">Ryanphotograph</div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-mark">Ryanphotograph</div>
+    <div class="kicker">macOS · Apple Silicon</div>
+    <h1>影库 —— 把片源聚合到一块屏幕上</h1>
+    <p class="lead">多源并行检索、线路与选集、本机 HLS 播放、边下边放、离线下载。装好即可用，源可以自己加。</p>
+    <div class="cta">
+      <a class="btn" href="影库-1.0.0-macOS-arm64.zip" download>下载 for macOS（arm64）</a>
+      <a class="btn ghost" href="#install">安装说明</a>
+      <a class="btn ghost" href="#shots">看截图</a>
+    </div>
+    <p class="meta">
+      版本 1.0.0 · 115 MB · 需要 macOS 12+ / Apple Silicon ·
+      SHA-256 <code>a506229e…6aa712</code>（完整值见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
+    </p>
+  </div>
+
+  <section id="shots">
+    <h2>界面</h2>
+    <div class="shots">
+      <figure class="shot"><img src="assets/player.webp" alt="播放器：左侧画面，右侧常驻选集" />
+        <figcaption>播放器：画面在左，选集常驻右侧；底部独立状态条显示缓存进度</figcaption></figure>
+      <figure class="shot"><img src="assets/caching.webp" alt="边下边放：底部状态条显示缓存进度" />
+        <figcaption>边下边放：先下到本地再播，进度在底部状态条上实时更新</figcaption></figure>
+      <figure class="shot"><img src="assets/detail.webp" alt="详情页：线路、选集、边下边放" />
+        <figcaption>详情页：多线路 + 选集，每条线路标注实测带宽，可一键「边下边放」</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>能做什么</h2>
+    <div class="grid">
+      <div class="feat"><b>多源并行检索</b><span>所有启用的采集接口同时打，结果流式出现，按画质与来源排序。</span></div>
+      <div class="feat"><b>本机原生播放</b><span>HLS.js + 原生解码，支持选集、上下集、画质切换、锁定 1080P/4K。</span></div>
+      <div class="feat"><b>边下边放</b><span>先把这一集下到本地再播，网络再慢也不卡；进度常驻底部状态条。</span></div>
+      <div class="feat"><b>加密流解密</b><span>AES-128 加密分片自动解密；HTML 播放页会自动扒出真实 m3u8。</span></div>
+      <div class="feat"><b>离线下载</b><span>整条线路一键下载，m3u8 自动抓分段，加密流解密后落盘。</span></div>
+      <div class="feat"><b>源自管 + 自愈</b><span>一键探测代理与全部源，死源自动禁用，可导入自己的 TVBox 源。</span></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>安装</h2>
+    <ol class="steps">
+      <li>点上面的下载按钮，得到 <code>影库-1.0.0-macOS-arm64.zip</code>。</li>
+      <li>解压，把「影库.app」拖进 <code>/Applications</code>。</li>
+      <li>第一次打开：右键 → 打开（应用是本地 ad-hoc 签名，未经过公证，右键打开可以放行）。</li>
+      <li>如果提示「已损坏」或「无法验证开发者」，在终端执行一次：</li>
+    </ol>
+    <code class="cmd">xattr -dr com.apple.quarantine /Applications/影库.app</code>
+    <p class="meta">系统要求：macOS 12 及以上、Apple Silicon（arm64）。Intel Mac 需要自行重新打包。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <details><summary>打开后一直搜不到片？</summary>
+      <p>点顶栏「源管理」→「一键修复」，它会探测本机代理并筛一遍采集源，只留下能通的。内置的墙外源需要代理（如 127.0.0.1:7890）才能访问。</p></details>
+    <details><summary>播放会卡？</summary>
+      <p>是片源 CDN 的带宽问题。详情页每条线路会显示实测带宽（如 <code>1080P · 182KB/s</code>），低于 400KB/s 放 1080P 就会缓冲：换线路、开代理，或者直接用「边下边放」。</p></details>
+    <details><summary>边下边放的文件会占空间吗？</summary>
+      <p>默认看完 / 关播就自动删；「下载」面板里能看到占用并「清空缓存」，也可以在设置里关掉自动删除。路径是 <code>~/Library/Application Support/影库/streams</code>。</p></details>
+    <details><summary>能加自己的源吗？</summary>
+      <p>可以。「源管理 → 导入新源」，一行一个 MacCMS 采集接口根地址，例如 <code>https://your-host.com/api.php/provide/vod</code>。</p></details>
+    <details><summary>这个网站/应用里有没有版权内容？</summary>
+      <p>应用本身不托管任何视频，只是一个播放器前端 + 多源检索工具；片源全部来自你自己启用或导入的第三方采集接口。</p></details>
+  </section>
+
+  <div class="divider"><span>Ryanphotograph</span></div>
+  <footer>
+    影库 1.0.0 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
+    © <span id="year"></span> Ryanphotograph
+  </footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
