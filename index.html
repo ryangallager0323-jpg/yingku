@@ -75,24 +75,24 @@
     <h1>影库 —— 把片源聚合到一块屏幕上</h1>
     <p class="lead">多源并行检索、线路与选集、本机 HLS 播放、边下边放、离线下载。装好即可用，源可以自己加。</p>
     <div class="cta">
-      <a class="btn" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.1/yingku-1.0.1-lite.zip" download>下载轻量版 · 180 KB</a>
+      <a class="btn" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip" download>下载轻量版 · 180 KB</a>
       <a class="btn ghost" href="#full">完整版 · 国内 CDN</a>
       <a class="btn ghost" href="#install">安装说明</a>
       <a class="btn ghost" href="#shots">看截图</a>
     </div>
     <p class="meta">
-      版本 <b>1.0.1</b> · 轻量版 180 KB（自动拉运行时）/ 完整版 115 MB · 需要 macOS 12+ / Apple Silicon ·
-      完整版 SHA-256 <code>15024df1…074f77</code>（见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
+      版本 <b>1.0.2</b> · 轻量版 183 KB（自动拉运行时）/ 完整版 115 MB · 需要 macOS 12+ / Apple Silicon ·
+      完整版 SHA-256 <code>b4faf773…708bb1</code>（见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
     </p>
   </div>
 
   <section id="changelog">
-    <h2>1.0.1 更新了什么</h2>
+    <h2>1.0.2 更新了什么</h2>
     <div class="grid">
-      <div class="feat"><b>观看历史</b><span>自动记录看到哪一集、第几分钟；顶栏「历史」里点「继续观看」直接续播，最多保留 120 条。</span></div>
-      <div class="feat"><b>断点续看</b><span>从断点对应的分片开始下载，前面的不重下；播放器标题会标「续播自 10:00」。</span></div>
-      <div class="feat"><b>边下边放优先</b><span>点集数先缓存到本地再播，绕开「线路出问题」；设置里可关掉。</span></div>
-      <div class="feat"><b>修掉的问题</b><span>选集解析（$$$ 分隔）、播放器布局错位、源管理一屏红、缓存进度常驻底部状态条。</span></div>
+      <div class="feat"><b>时间轴 = 整集片长</b><span>边下边放不再只显示缓存到的那几分钟，时间轴就是全片（如 55:31），可以拖到任意位置。</span></div>
+      <div class="feat"><b>任意跳转</b><span>拖到没缓存的位置会「现场取那一片」，只等你落点那一段，中间的不重复下载。</span></div>
+      <div class="feat"><b>退出清缓存</b><span>⌘Q 退出 App 时自动清空 边下边放 的本地分片，不再占硬盘。</span></div>
+      <div class="feat"><b>音画同步调优</b><span>收紧缓冲空洞容忍、按窗口尺寸选档、丢帧自动降档；后台还会记诊断日志便于排查。</span></div>
     </div>
   </section>
 
@@ -124,13 +124,13 @@
     <h2>安装</h2>
     <h3 style="font-size:15px;margin:0 0 8px">推荐：轻量版（177 KB，10 秒装好）</h3>
     <ol class="steps">
-      <li>点「下载轻量版」，解压得到 <code>yingku-1.0.1-lite/</code>。</li>
+      <li>点「下载轻量版」，解压得到 <code>yingku-1.0.2-lite/</code>。</li>
       <li>双击 <code>install.command</code>（若被拦：右键 → 打开）。也可以在终端里跑：</li>
     </ol>
-    <code class="cmd">cd ~/Downloads/yingku-1.0.1-lite &amp;&amp; bash install.sh</code>
+    <code class="cmd">cd ~/Downloads/yingku-1.0.2-lite &amp;&amp; bash install.sh</code>
 
     <p class="meta" style="margin-top:18px">更省事：一行命令直接装（不用手动下载解压）</p>
-    <code class="cmd">curl -fL https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.1/yingku-1.0.1-lite.zip -o /tmp/yingku.zip \<br/>&nbsp;&nbsp;&amp;&amp; rm -rf /tmp/yingku &amp;&amp; unzip -q /tmp/yingku.zip -d /tmp/yingku \<br/>&nbsp;&nbsp;&amp;&amp; bash /tmp/yingku/install.sh</code>
+    <code class="cmd">curl -fL https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip -o /tmp/yingku.zip \<br/>&nbsp;&nbsp;&amp;&amp; rm -rf /tmp/yingku &amp;&amp; unzip -q /tmp/yingku.zip -d /tmp/yingku \<br/>&nbsp;&nbsp;&amp;&amp; bash /tmp/yingku/install.sh</code>
     <ol class="steps" start="3">
       <li>脚本会从 <b>cdn.npmmirror.com</b> 拉 Electron 运行时（约 122MB，实测 16–20MB/s，几秒钟），拼装并安装到 <code>/Applications/影库.app</code>，然后自动启动。</li>
     </ol>
@@ -165,7 +165,7 @@ https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@main/files/yingku-
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@main/files/yingku-part-ag</code>
       <p>然后合并并校验（在下载目录里执行）：</p>
       <code class="cmd">cat yingku-part-a* &gt; yingku.zip
-shasum -a 256 yingku.zip   # 应为 15024df18147647fc5619144737532824e218844a1032a5539985e9e22074f77
+shasum -a 256 yingku.zip   # 应为 b4faf7731a0aa5a829d89047e808307fa81c5b428557ecdfc68ee4914f708bb1
 unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
     </details>
 
@@ -191,7 +191,7 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
 
   <div class="divider"><span>Ryanphotograph</span></div>
   <footer>
-    影库 1.0.1 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
+    影库 1.0.2 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
     © <span id="year"></span> Ryanphotograph
   </footer>
 </div>
