@@ -9,8 +9,8 @@ set -uo pipefail
 
 BASE="${CDN:-https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@main/files}"
 ALT="https://gcore.jsdelivr.net/gh/ryangallager0323-jpg/yingku@main/files"
-SHA="15024df18147647fc5619144737532824e218844a1032a5539985e9e22074f77"
-TOTAL=120270639
+SHA="b4faf7731a0aa5a829d89047e808307fa81c5b428557ecdfc68ee4914f708bb1"
+TOTAL=120273359
 PARTS=(aa ab ac ad ae af ag)
 APP_NAME="影库"
 
