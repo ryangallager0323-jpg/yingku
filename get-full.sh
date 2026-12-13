@@ -7,8 +7,8 @@
 # 实测：单连接约 1.9MB/s，全程 1 分钟左右（GitHub 直连只有 34KB/s）。
 set -uo pipefail
 
-BASE="${CDN:-https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@main/files}"
-ALT="https://gcore.jsdelivr.net/gh/ryangallager0323-jpg/yingku@main/files"
+BASE="${CDN:-https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files}"
+ALT="https://gcore.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files"
 SHA="b4faf7731a0aa5a829d89047e808307fa81c5b428557ecdfc68ee4914f708bb1"
 TOTAL=120273359
 PARTS=(aa ab ac ad ae af ag)
