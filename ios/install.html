@@ -113,5 +113,19 @@
     <div class="page-sign" aria-hidden="true"><span>Ryanphotograph</span></div>
     <p class="install-foot">影库 Light · 静态 PWA / WebClip · 数据保存在本机</p>
   </main>
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      var button = document.querySelector('a.download-btn');
+      if (!button || !/\.github\.io$/i.test(location.hostname)) return;
+      button.addEventListener('click', function (event) {
+        if (navigator.serviceWorker.controller) return;
+        event.preventDefault();
+        var href = button.href;
+        navigator.serviceWorker.ready.then(function () { location.href = href; }).catch(function () { location.href = href; });
+      });
+    })();
+  </script>
 </body>
 </html>

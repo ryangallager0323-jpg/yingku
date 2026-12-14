@@ -1,1 +1,1 @@
-ec5c312eb72854b9a33319c7a670a9b5c50dddfa68a0fbb689b456eb7450fdea  downloads/yingku-light-1.1.0.zip
+3ffbaa2a424d34233c00f690f45cd06120b235526bbcc240205fbfe3e27e4f36  downloads/yingku-light-1.1.0.zip
