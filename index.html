@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>影库 · Mac 影视播放器 + iOS 轻量版下载</title>
-<meta name="description" content="影库下载页：macOS 桌面影视聚合播放器，以及 iOS 轻量版（PWA / WebClip）部署包。下载选项明确区分 macOS 端与 iOS 端。" />
+<title>影库 · Windows PC / Mac 影视播放器 + iOS 轻量版下载</title>
+<meta name="description" content="影库下载页：Windows PC 桌面端（百度网盘）、macOS 桌面影视聚合播放器，以及 iOS 轻量版（PWA / WebClip）部署包。下载选项明确区分 Windows PC、macOS 与 iOS。" />
 <style>
   :root{
     --bg:#0b0d12; --bg2:#12161f; --card:#161b26; --card2:#1d2431;
@@ -32,6 +32,7 @@
   h1{margin:10px 0 10px;font-size:clamp(28px,4.4vw,44px);line-height:1.2}
   .lead{color:var(--dim);max-width:620px;margin:0 0 26px}
   .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta-break{flex:0 0 100%;width:100%;height:0;margin:0;padding:0}
   .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;
     background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
   .btn:hover{filter:brightness(1.08)}
@@ -75,7 +76,34 @@
   .platform-compare b{font-size:13px}
   .platform-compare small{grid-column:2;color:var(--dim);font-size:11.5px;line-height:1.45}
   .ios-install{border:1px solid rgba(79,140,255,.2);border-radius:16px;background:rgba(79,140,255,.045);padding:16px 20px;margin-top:2px}
-  @media (max-width:760px){.ios-card{grid-template-columns:1fr;padding:18px}.platform-compare{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}.ios-install{padding:14px 16px}}
+  /* ---------- Windows PC 下载区（百度网盘入口） ---------- */
+  #pc{scroll-margin-top:18px}
+  .btn.pc-btn{background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 6px 20px rgba(20,184,166,.24)}
+  .btn.pc-btn:hover{filter:brightness(1.1);box-shadow:0 8px 26px rgba(20,184,166,.34)}
+  .btn .win-icon{width:17px;height:17px;fill:currentColor;flex:none}
+  .btn:focus-visible,.copy-btn:focus-visible{outline:2px solid #99f6e4;outline-offset:3px}
+  .platform-tag.win{background:rgba(45,212,191,.13);color:#99f6e4;border:1px solid rgba(45,212,191,.35)}
+  .pc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .pc-head h2{margin:0}
+  .pc-card{position:relative;display:grid;grid-template-columns:minmax(0,1.48fr) minmax(270px,.88fr);gap:24px;padding:24px;border:1px solid rgba(45,212,191,.24);border-radius:20px;background:radial-gradient(620px 280px at 0 0,rgba(20,184,166,.13),transparent 70%),linear-gradient(135deg,#101f24,#0f151b 70%);overflow:hidden}
+  .pc-lead{margin:0 0 14px;color:#cdd9de;line-height:1.78}
+  .pc-lead b{color:#f4fffc}
+  .pc-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+  .pc-tags span{padding:4px 9px;border:1px solid rgba(94,234,212,.16);border-radius:999px;background:rgba(20,184,166,.07);color:#a7dcd4;font-size:11.5px;line-height:1.35}
+  .pc-card .meta code{background:#071012;color:#7eead9}
+  .copy-btn{padding:12px 15px;font-size:13px;color:#d4f7f1;border-color:rgba(94,234,212,.22);background:rgba(20,184,166,.06)}
+  .copy-btn:hover{border-color:rgba(94,234,212,.48);background:rgba(20,184,166,.12)}
+  .copy-btn code{margin-left:3px;padding:2px 7px;border-radius:6px;background:rgba(45,212,191,.16);color:#99f6e4;font:700 13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em}
+  .copy-btn.is-copied{border-color:rgba(94,234,212,.62);background:rgba(20,184,166,.2);color:#effffc}
+  .pc-hash{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:bottom;line-height:1.45}
+  .pc-steps{padding:18px 18px 16px;border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(5,10,13,.4)}
+  .pc-steps h3{margin:0 0 10px;color:#effffc;font-size:14.5px;line-height:1.4}
+  .pc-steps ol{margin:0;padding-left:20px;color:#b9c9ce}
+  .pc-steps li{margin:8px 0;padding-left:2px;font-size:13px;line-height:1.68}
+  .pc-steps code{padding:2px 6px;border-radius:6px;background:#071012;color:#7eead9;font-size:12px}
+  .pc-note{margin:14px 0 0;padding:10px 12px;border:1px solid rgba(255,185,120,.14);border-radius:11px;background:rgba(255,174,92,.055);color:#cdbb9e;font-size:11.5px;line-height:1.7}
+  @media (max-width:760px){.ios-card{grid-template-columns:1fr;padding:18px}.platform-compare{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}.ios-install{padding:14px 16px}.pc-card{grid-template-columns:1fr;gap:18px;padding:18px}.pc-steps{padding:15px 15px 14px}.pc-card .cta{gap:9px}.pc-card .btn{padding:12px 16px}}
+  @media (max-width:760px){.ios-card{grid-template-columns:1fr;padding:18px}.platform-compare{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}.ios-install{padding:14px 16px}.pc-card{grid-template-columns:1fr;gap:18px;padding:18px}.pc-steps{padding:15px 15px 14px}.pc-card .cta{gap:9px}.pc-card .btn{padding:12px 16px}.kicker{font-size:11px;letter-spacing:.14em}}
 </style>
 </head>
 <body>
@@ -88,22 +116,54 @@
 
   <div class="hero">
     <div class="hero-mark">Ryanphotograph</div>
-    <div class="kicker">macOS · Apple Silicon ｜ 另提供 iOS 轻量版</div>
+    <div class="kicker">Windows PC · macOS · iOS 多端下载</div>
     <h1>影库 —— 把片源聚合到一块屏幕上</h1>
-    <p class="lead">多源并行检索、线路与选集、本机 HLS 播放、边下边放、离线下载。装好即可用，源可以自己加。</p>
+    <p class="lead">多源并行检索、线路与选集、本机 HLS 播放、边下边放、离线下载。Windows PC 与 Mac 桌面版都已打包好，装好即可用，源可以自己加。</p>
     <div class="cta">
+      <a class="btn pc-btn" href="https://pan.baidu.com/s/16OqDWdu4Mt9gpPyk6BaOiw?pwd=tmf2" target="_blank" rel="noopener noreferrer"><svg class="win-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.5v7.9H3V4.5Zm8.5-1.15L21 2v9.4h-9.5V3.35ZM3 12.6h7.5v7.9L3 19.5v-6.9Zm8.5 0H21V22l-9.5-1.35V12.6Z"/></svg>下载 Windows PC 版 · 139 MB</a>
       <a class="btn" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip" download>下载 macOS 轻量版 · 183 KB</a>
-      <a class="btn ios-btn" href="downloads/yingku-light-1.1.0.zip" download>下载 iOS 轻量版 · 487 KB</a>
-      <a class="btn ghost" href="#ios">iOS 版说明</a>
+      <a class="btn ios-btn" href="downloads/yingku-light-1.1.0.zip" download>下载 iOS 轻量版 · 495 KB</a>
+      <span class="cta-break" aria-hidden="true"></span>
+      <a class="btn ghost" href="#pc">PC 版安装</a>
+      <a class="btn ghost" href="ios/install.html">在线安装 iOS 版</a>
       <a class="btn ghost" href="#install">macOS 安装</a>
       <a class="btn ghost" href="#full">macOS 完整版</a>
     </div>
     <p class="meta">
+      <b>Windows PC 端</b> 1.1.0 · 便携完整包 139 MB · Windows 10 / 11 x64 · <a href="#pc">百度网盘下载</a> ·<br/>
       <b>macOS 端</b> 1.0.2 · 轻量版 183 KB（自动拉运行时）/ 完整版 115 MB · macOS 12+ / Apple Silicon ·
-      <b>iOS 端</b> 轻量版 1.1.0 · 487 KB · PWA / WebClip<br/>
-      完整版 SHA-256 <code>b4faf773…708bb1</code>（见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
+      <b>iOS 端</b> 轻量版 1.1.0 · 495 KB · PWA / WebClip<br/>
+      PC 包 SHA-256 <code>a9c53d38…c3fc9a</code> · macOS 完整版 SHA-256 <code>b4faf773…708bb1</code>（见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
     </p>
   </div>
+
+  <section id="pc">
+    <div class="pc-head">
+      <span class="platform-tag win">Windows PC</span>
+      <h2>Windows PC 桌面端（Windows 10 / 11 x64）</h2>
+    </div>
+    <div class="pc-card">
+      <div>
+        <p class="pc-lead"><b>这个入口是影库 PC 版，给 Windows 电脑用。</b> 它整体延续 Mac 桌面版的布局与气质：顶栏品牌与搜索、宽屏 Hero、整卡封面、右侧详情抽屉，以及左侧宽银幕视频 + 右侧常驻选集的播放器；同时保留 <b>Ryanphotograph</b> 水印、收藏、播放记录、换线续播与本地 HLS 播放。</p>
+        <div class="pc-tags" aria-label="PC 版功能"><span>Mac 风格宽屏 UI</span><span>Windows 10 / 11 x64</span><span>解压即用 · 无需安装运行时</span><span>多源搜索 + 换线续播</span></div>
+        <div class="cta">
+          <a class="btn pc-btn" id="pc-baidu-download" href="https://pan.baidu.com/s/16OqDWdu4Mt9gpPyk6BaOiw?pwd=tmf2" target="_blank" rel="noopener noreferrer"><svg class="win-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.5v7.9H3V4.5Zm8.5-1.15L21 2v9.4h-9.5V3.35ZM3 12.6h7.5v7.9L3 19.5v-6.9Zm8.5 0H21V22l-9.5-1.35V12.6Z"/></svg>前往百度网盘提取 PC 安装包</a>
+          <button class="btn ghost copy-btn" id="copyPcCode" type="button" data-code="tmf2" aria-label="复制百度网盘提取码 tmf2">复制提取码 <code>tmf2</code></button>
+        </div>
+        <p class="meta">网盘文件：<code>影库-PC端-1.1.0-win-x64.zip</code> · 约 139 MB · 提取码 <code>tmf2</code><br/>下载按钮直接打开百度网盘分享页；链接已带提取参数，若页面仍要求输入，填写 <code>tmf2</code> 即可。<br/>SHA-256 <code class="pc-hash">a9c53d388753e5bf06f9318351a58cda4bf07873dfc6beee50b2634e94c3fc9a</code></p>
+      </div>
+      <aside class="pc-steps" aria-label="Windows PC 安装步骤">
+        <h3>下载后怎么装？</h3>
+        <ol>
+          <li>点左侧绿色按钮打开 <b>百度网盘分享页</b>，下载文件 <code>影库-PC端-1.1.0-win-x64.zip</code>。</li>
+          <li>把压缩包<b>完整解压</b>到一个文件夹，保留里面的全部文件和子文件夹。</li>
+          <li>双击文件夹里的 <code>影库.exe</code> 启动播放器，Windows 10 / 11 x64 可直接运行。</li>
+          <li>首次出现 SmartScreen 时，点<b>更多信息 → 仍要运行</b>；之后可右键 <code>影库.exe</code> 发送到桌面快捷方式。</li>
+        </ol>
+        <p class="pc-note">请保持目录结构完整，请勿只单独移动 <code>影库.exe</code>。安装包未做商业代码签名，首次提示属于正常的未签名应用提醒。</p>
+      </aside>
+    </div>
+  </section>
 
   <section id="ios">
     <div class="ios-head">
@@ -112,16 +172,17 @@
     </div>
     <div class="ios-card">
       <div>
-        <p class="ios-lead"><b>这个下载选项下载的是 iOS 端版本，不是 macOS 安装包。</b> iOS 轻量版是给 iPhone / iPad Safari 用的 PWA / WebClip 全屏轻应用：无需 App Store，也没有签名 IPA；进入主屏幕后像 App 一样打开。</p>
+        <p class="ios-lead"><b>这个下载选项下载的是 iOS 端版本，不是 macOS 安装包。</b> iOS 轻量版是给 iPhone / iPad Safari 用的 PWA / WebClip 全屏轻应用：无需 App Store，也没有签名 IPA；进入主屏幕后像 App 一样打开。<b>在线版已经部署好</b>，也可以直接打开 <a href="ios/install.html">iOS 安装页</a> 添加到主屏幕。</p>
         <div class="cta">
-          <a class="btn ios-btn" href="downloads/yingku-light-1.1.0.zip" download>下载 iOS 轻量版 · 487 KB</a>
+          <a class="btn ios-btn" href="downloads/yingku-light-1.1.0.zip" download>下载 iOS 轻量版 · 495 KB</a>
+          <a class="btn ghost" href="ios/install.html">直接打开 iOS 版安装页</a>
           <a class="btn ghost" href="#ios-install">看 iOS 安装步骤</a>
         </div>
-        <p class="meta">文件：<code>yingku-light-1.1.0.zip</code>（约 0.48 MB）· 适用 iPhone / iPad Safari · 内含 PWA 静态前端、WebClip 描述文件生成器、免费 Cloudflare Pages 部署文件与安装说明。Mac 用户请下载上面的 <b>macOS 轻量版 / 完整版</b>。</p>
+        <p class="meta">在线地址：<code>https://ryangallager0323-jpg.github.io/yingku/ios/</code> · 下载文件：<code>yingku-light-1.1.0.zip</code>（约 495 KB）· 适用 iPhone / iPad Safari · 内含 PWA 静态前端、WebClip 描述文件生成器、Cloudflare Pages 部署文件与安装说明。Mac 用户请下载上面的 <b>macOS 轻量版 / 完整版</b>。</p>
       </div>
       <div class="platform-compare" aria-label="平台下载区分">
         <div><span class="platform-tag mac">macOS</span><b>Mac 桌面端</b><small>macOS 轻量版 183 KB / 完整版 115 MB</small></div>
-        <div><span class="platform-tag ios">iOS</span><b>iPhone / iPad 端</b><small>iOS 轻量版 487 KB · PWA / WebClip</small></div>
+        <div><span class="platform-tag ios">iOS</span><b>iPhone / iPad 端</b><small>iOS 轻量版 495 KB · PWA / WebClip</small></div>
       </div>
     </div>
   </section>
@@ -192,11 +253,12 @@
     </div>
     <div class="ios-install">
       <ol class="steps">
-        <li>点上面的 <b>「下载 iOS 轻量版 · 487 KB」</b>，得到 <code>yingku-light-1.1.0.zip</code>（约 0.48 MB）。这是 iOS 端 PWA / WebClip 的完整部署包，<b>不是</b> macOS 的 <code>.app</code>，也不是可直接侧载的 IPA。</li>
-        <li>在电脑上解压，按包内 <code>README.md</code> 把 <code>dist/</code> 部署到免费的 Cloudflare Pages：<code>npx wrangler pages deploy dist --project-name 你的项目名</code>，得到一个 HTTPS 网址。</li>
-        <li>用 iPhone 的 <b>Safari</b> 打开该网址 → 点“分享” → <b>“添加到主屏幕”</b>，得到 PWA 全屏应用；或打开网址下的 <code>/install.html</code>，点“下载 WebClip 描述文件”安装主屏图标。</li>
+        <li>用 iPhone 的 <b>Safari</b> 打开在线安装页：<code>https://ryangallager0323-jpg.github.io/yingku/ios/install.html</code>（或点页面上的“直接打开 iOS 版安装页”）。</li>
+        <li><b>PWA 安装</b>：在该页面点 Safari 底部“分享” → <b>“添加到主屏幕”</b> → “添加”，回到主屏幕打开“影库”。这种方式不需要安装描述文件。</li>
+        <li><b>WebClip 安装</b>：在安装页点“下载 WebClip 描述文件” → 打开 iPhone <b>设置 → 已下载描述文件 → 影库 WebClip → 安装</b>，输入锁屏密码确认，主屏幕会出现“影库”图标。自建描述文件未做企业签名，提示“未验证”属正常现象。</li>
+        <li><b>下载部署包</b>（495 KB，<code>yingku-light-1.1.0.zip</code>）：这是 iOS 端 PWA / WebClip 的完整源码与部署材料，<b>不是</b> macOS 的 <code>.app</code>，也不是可直接侧载的 IPA；适合自行托管到 Cloudflare Pages 或修改片源。</li>
       </ol>
-      <p class="meta">iOS 轻量版需要 HTTPS 网址承载；从本页下载到的是该 iOS 轻应用的部署包与安装说明。部署后可把 HTTPS 网址分享给其他 iPhone 用户，直接“添加到主屏幕”即可使用。</p>
+      <p class="meta">iOS 在线版托管在 GitHub Pages，目录 JSON 走公共只读中转，视频仍由手机直连源站 CDN。安装页、WebClip 描述文件和全部静态资源均已部署到上述 HTTPS 地址。</p>
     </div>
   </section>
 
@@ -230,6 +292,8 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
 
   <section>
     <h2>常见问题</h2>
+    <details><summary>Windows PC 版在哪里下载？</summary>
+      <p>点页面顶部或 <a href="#pc">Windows PC 专区</a>的绿色「百度网盘」按钮，打开 <a href="https://pan.baidu.com/s/16OqDWdu4Mt9gpPyk6BaOiw?pwd=tmf2" target="_blank" rel="noopener noreferrer">百度网盘分享页</a>，提取码 <code>tmf2</code>。下载 <code>影库-PC端-1.1.0-win-x64.zip</code> 后完整解压，双击文件夹内的 <code>影库.exe</code> 即可使用（Windows 10 / 11 x64）。也可在 PC 专区一键复制提取码。</p></details>
     <details><summary>打开后一直搜不到片？</summary>
       <p>点顶栏「源管理」→「一键修复」，它会探测本机代理并筛一遍采集源，只留下能通的。内置的墙外源需要代理（如 127.0.0.1:7890）才能访问。</p></details>
     <details><summary>播放会卡？</summary>
@@ -237,9 +301,9 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
     <details><summary>边下边放的文件会占空间吗？</summary>
       <p>默认看完 / 关播就自动删；「下载」面板里能看到占用并「清空缓存」，也可以在设置里关掉自动删除。路径是 <code>~/Library/Application Support/影库/streams</code>。</p></details>
     <details><summary>下载特别慢？</summary>
-      <p>GitHub 直连在国内很慢（实测 34KB/s）。Mac 用「macOS 轻量版」：包只有 183KB，运行时从 <code>cdn.npmmirror.com</code> 拉，实测 16–20MB/s，10 秒左右装完。iPhone / iPad 请认准蓝色按钮「下载 iOS 轻量版 · 487 KB」。</p></details>
+      <p>GitHub 直连在国内很慢（实测 34KB/s）。Mac 用「macOS 轻量版」：包只有 183KB，运行时从 <code>cdn.npmmirror.com</code> 拉，实测 16–20MB/s，10 秒左右装完。iPhone / iPad 请认准蓝色按钮「下载 iOS 轻量版 · 495 KB」。</p></details>
     <details><summary>iOS 轻量版和 macOS 版有什么区别？</summary>
-      <p>macOS 版是 Electron 桌面应用（轻量版 183 KB 自动拉运行时，完整版 115 MB）。<b>iOS 轻量版是给 iPhone / iPad 的 PWA / WebClip 网页应用</b>，下载包约 487 KB，不含 Mac 运行时，也不需要 App Store；它需要先按说明部署到 HTTPS 静态托管，然后用 iPhone Safari 添加到主屏幕或安装 WebClip 描述文件。两个下载按钮都各自标明了平台。</p></details>
+      <p>macOS 版是 Electron 桌面应用（轻量版 183 KB 自动拉运行时，完整版 115 MB）。<b>iOS 轻量版是给 iPhone / iPad 的 PWA / WebClip 网页应用</b>，已在线部署在 <code>https://ryangallager0323-jpg.github.io/yingku/ios/</code>，无需 Mac 运行时，也不需要 App Store；打开 <a href="ios/install.html">iOS 安装页</a> 后可“添加到主屏幕”或安装 WebClip 描述文件。下载包约 495 KB，用于自行托管或修改片源。两个下载按钮都各自标明了平台。</p></details>
     <details><summary>能加自己的源吗？</summary>
       <p>可以。「源管理 → 导入新源」，一行一个 MacCMS 采集接口根地址，例如 <code>https://your-host.com/api.php/provide/vod</code>。</p></details>
     <details><summary>这个网站/应用里有没有版权内容？</summary>
@@ -248,10 +312,51 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
 
   <div class="divider"><span>Ryanphotograph</span></div>
   <footer>
-    影库 · macOS 1.0.2 / iOS 轻量版 1.1.0 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
+    影库 · Windows PC 1.1.0 / macOS 1.0.2 / iOS 轻量版 1.1.0 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
     © <span id="year"></span> Ryanphotograph
   </footer>
 </div>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var button = document.getElementById('copyPcCode');
+  if (!button) return;
+  var original = button.innerHTML;
+  var timer = 0;
+  function fallbackCopy(code) {
+    var area = document.createElement('textarea');
+    area.value = code;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+    document.body.removeChild(area);
+    return copied;
+  }
+  function showCopied(copied, code) {
+    clearTimeout(timer);
+    button.classList.toggle('is-copied', copied);
+    button.innerHTML = copied ? '已复制提取码 <code>' + code + '</code>' : '提取码 <code>' + code + '</code>（请手动复制）';
+    button.setAttribute('aria-label', copied ? '已复制提取码 ' + code : '提取码 ' + code + '，请手动复制');
+    timer = setTimeout(function () {
+      button.classList.remove('is-copied');
+      button.innerHTML = original;
+      button.setAttribute('aria-label', '复制百度网盘提取码 ' + code);
+    }, 2200);
+  }
+  button.addEventListener('click', function () {
+    var code = button.getAttribute('data-code') || 'tmf2';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { showCopied(true, code); }).catch(function () { showCopied(fallbackCopy(code), code); });
+    } else {
+      showCopied(fallbackCopy(code), code);
+    }
+  });
+})();
+</script>
 </body>
 </html>
