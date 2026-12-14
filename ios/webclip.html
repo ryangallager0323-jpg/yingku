@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <title>影库 · 下载 WebClip 描述文件</title>
+  <style>
+    :root { color-scheme: dark; --text:#f7f3ec; --dim:#a4abba; --accent:#5b8cff; --line:rgba(255,255,255,.1); }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 20px; background:radial-gradient(700px 420px at 18% 0,rgba(91,140,255,.22),transparent 65%),#090b10; color:var(--text); font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif; text-align:center; }
+    main { width:100%; max-width:430px; padding:30px 24px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(155deg,rgba(27,35,54,.96),rgba(14,18,27,.97)); box-shadow:0 24px 70px rgba(0,0,0,.4); }
+    .icon { width:78px; height:78px; margin:0 auto 16px; display:block; border-radius:22px; box-shadow:0 14px 34px rgba(255,106,61,.22),0 0 0 1px rgba(255,255,255,.08); }
+    .tag { display:inline-block; margin-bottom:10px; padding:4px 9px; border-radius:99px; background:rgba(91,140,255,.16); border:1px solid rgba(91,140,255,.32); color:#b5ccff; font-size:11px; font-weight:700; letter-spacing:.08em; }
+    h1 { margin:0 0 9px; font-size:23px; line-height:1.28; color:#fff; letter-spacing:-.01em; }
+    p { margin:0 0 12px; color:var(--dim); font-size:13px; }
+    #status { color:#e7edf9; font-weight:600; }
+    .steps { margin:16px 0 18px; padding:12px 14px; border:1px solid rgba(255,255,255,.075); border-radius:14px; background:rgba(4,7,13,.35); text-align:left; color:#aab3c6; font-size:12px; line-height:1.75; }
+    .steps b { color:#f2f5fb; font-weight:650; }
+    #manual { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:10px 16px; border-radius:13px; background:linear-gradient(135deg,#3b82f6,#6366f1); color:#fff; font-size:13.5px; font-weight:700; text-decoration:none; }
+    .foot { margin:15px 0 0; color:#6e768a; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; }
+    noscript a { color:#9dbdff; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="icon" src="icons/icon-192.png" alt="影库">
+    <div class="tag">iOS · WebClip 描述文件</div>
+    <h1>正在准备影库 WebClip…</h1>
+    <p id="status">请稍候，马上开始载入 <code>yingku.mobileconfig</code>。</p>
+    <div class="steps">
+      <b>在 iPhone 上安装：</b><br>
+      1. 弹出“此网站正尝试下载一个配置描述文件”时，点<b>允许</b><br>
+      2. 打开<b>设置 → 已下载描述文件 → 影库 WebClip → 安装</b><br>
+      3. 输入锁屏密码确认，回到主屏幕打开“影库”
+    </div>
+    <a id="manual" href="downloads/yingku.mobileconfig">没有自动开始？点此打开描述文件</a>
+    <p class="foot">Ryanphotograph</p>
+    <noscript><p>请在 JavaScript 启用后重试，或直接打开 <a href="downloads/yingku.mobileconfig">yingku.mobileconfig</a>。</p></noscript>
+  </main>
+  <script>
+    (function () {
+      var status = document.getElementById('status');
+      var manual = document.getElementById('manual');
+      var started = false;
+      var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      status.textContent = isIOS ? '即将载入描述文件，请在弹窗里点“允许”。' : '正在载入 WebClip 描述文件（yingku.mobileconfig）…';
+      function go() {
+        if (started) return;
+        started = true;
+        status.textContent = isIOS ? '请在弹窗选择“允许”，然后到 设置 → 已下载描述文件 安装。' : '描述文件下载已开始，请查看浏览器下载列表。';
+        window.location.href = 'downloads/yingku.mobileconfig';
+      }
+      manual.addEventListener('click', function (event) {
+        if (started) return;
+        event.preventDefault();
+        start();
+      });
+      function start() {
+        if (!('serviceWorker' in navigator) || !window.isSecureContext) { go(); return; }
+        var timer = setTimeout(go, 4500);
+        navigator.serviceWorker.register('./sw.js').then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function () {
+          if (navigator.serviceWorker.controller) { clearTimeout(timer); go(); return; }
+          navigator.serviceWorker.addEventListener('controllerchange', function () { clearTimeout(timer); go(); }, { once: true });
+        }).catch(function () { clearTimeout(timer); go(); });
+      }
+      start();
+    })();
+  </script>
+</body>
+</html>
