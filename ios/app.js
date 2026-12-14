@@ -27,6 +27,7 @@ const STORAGE = {
   custom: 'yk.light.v1.customSources',
   favorites: 'yk.light.v1.favorites',
   history: 'yk.light.v1.history',
+  playFailures: 'yk.light.v1.playFailures',
 };
 const $ = (id) => document.getElementById(id);
 const el = (tag, className, text) => {
@@ -404,6 +405,17 @@ function renderSkeletons(grid, count) {
   grid.appendChild(fragment);
 }
 
+function posterCandidates(item) {
+  const list = [];
+  const add = (url) => { if (url && !list.includes(url)) list.push(url); };
+  add(item.poster);
+  if (STATIC_HOSTING) {
+    const original = item.posterSource || item.poster;
+    if (original) add('https://scorsbackup.pages.dev/scors?url=' + encodeURIComponent(original));
+  }
+  return list;
+}
+
 function makePoster(item) {
   const poster = el('span', 'poster');
   const fallback = el('span', 'poster-fallback', firstChar(item.title));
@@ -414,9 +426,15 @@ function makePoster(item) {
   image.referrerPolicy = 'no-referrer';
   fallback.hidden = false;
   image.hidden = true;
+  const candidates = posterCandidates(item);
+  let candidateIndex = 0;
+  const tryNextPoster = () => {
+    if (candidateIndex >= candidates.length) { image.hidden = true; fallback.hidden = false; return; }
+    image.src = candidates[candidateIndex++];
+  };
   image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; });
-  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; });
-  if (item.poster) image.src = item.poster;
+  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; tryNextPoster(); });
+  tryNextPoster();
   poster.append(image, fallback);
   if (item.remarks) poster.appendChild(el('span', 'poster-badge', item.remarks));
   const hasSpeed = Number(item.speedKbps) > 0;
@@ -666,6 +684,7 @@ function toggleFavorite() {
       id: String(item.id),
       title: item.title,
       poster: item.poster,
+      posterSource: item.posterSource || item.poster,
       year: item.year,
       remarks: item.remarks,
       type: item.type,
@@ -688,9 +707,15 @@ function createThumb(entry) {
   image.referrerPolicy = 'no-referrer';
   fallback.hidden = false;
   image.hidden = true;
+  const candidates = posterCandidates(entry);
+  let candidateIndex = 0;
+  const tryNextThumb = () => {
+    if (candidateIndex >= candidates.length) { image.hidden = true; fallback.hidden = false; return; }
+    image.src = candidates[candidateIndex++];
+  };
   image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; });
-  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; });
-  if (entry.poster) image.src = entry.poster;
+  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; tryNextThumb(); });
+  tryNextThumb();
   thumb.append(image, fallback);
   return thumb;
 }
@@ -884,11 +909,23 @@ function renderDetail() {
   img.hidden = true;
   fallback.hidden = false;
   fallback.textContent = firstChar(item.title);
-  img.onload = () => { img.hidden = false; fallback.hidden = true; };
-  img.onerror = () => { img.hidden = true; fallback.hidden = false; };
-  if (item.poster) img.src = item.poster; else img.removeAttribute('src');
   const backdrop = $('detailBackdrop');
-  backdrop.style.backgroundImage = item.poster ? 'url(' + JSON.stringify(item.poster) + ')' : 'none';
+  backdrop.style.backgroundImage = 'none';
+  const detailCandidates = posterCandidates(item);
+  let detailCandidateIndex = 0;
+  const tryNextDetailPoster = () => {
+    if (detailCandidateIndex >= detailCandidates.length) {
+      img.hidden = true;
+      fallback.hidden = false;
+      backdrop.style.backgroundImage = 'none';
+      return;
+    }
+    const posterUrl = detailCandidates[detailCandidateIndex++];
+    img.onload = () => { img.hidden = false; fallback.hidden = true; backdrop.style.backgroundImage = 'url(' + JSON.stringify(posterUrl) + ')'; };
+    img.onerror = () => { img.hidden = true; fallback.hidden = false; tryNextDetailPoster(); };
+    img.src = posterUrl;
+  };
+  tryNextDetailPoster();
 
   const badges = $('detailBadges');
   badges.replaceChildren();
@@ -1184,8 +1221,45 @@ function destroyHls() {
   try { instance.destroy(); } catch { /* 已销毁 */ }
 }
 
+/** 同一片源在本机连续两次播放失败，就自动停用该源（可在片源管理里重新启用）。 */
+function notePlaybackFailure(player) {
+  if (!player || !player.item) return;
+  const sourceId = player.item.sourceId;
+  const source = findSource(sourceId);
+  if (!source) return;
+  const saved = readStorage(STORAGE.playFailures, {});
+  const failures = isPlainObject(saved) ? saved : {};
+  const previous = isPlainObject(failures[sourceId]) ? failures[sourceId] : { count: 0 };
+  const record = {
+    count: Number(previous.count || 0) + 1,
+    at: Date.now(),
+    title: player.item.title,
+    line: currentPlayerLine() ? currentPlayerLine().label : '',
+  };
+  if (record.count < 2) {
+    failures[sourceId] = record;
+    writeStorage(STORAGE.playFailures, failures);
+    return;
+  }
+  delete failures[sourceId];
+  writeStorage(STORAGE.playFailures, failures);
+  if (!source.enabled) return;
+  sourcePrefs[sourceId] = false;
+  writeStorage(STORAGE.prefs, sourcePrefs);
+  rebuildSources();
+  markFeedStale();
+  updateHeaderSub();
+  updateSourceStrip();
+  updateStats();
+  if (state.openSheet === 'sourcesSheet') renderSourcesSheet();
+  if (state.tab === 'discover' && state.mode === 'feed' && !state.feedLoading) loadFeed(true);
+  showToast('「' + source.name + '」连续播放失败，已自动停用；可在片源管理里重新启用', 3800);
+}
+
 function showPlaybackFailure(player, reason) {
+  if (player.hasError) return;
   player.hasError = true;
+  notePlaybackFailure(player);
   showVideoOverlay({
     spinner: false,
     title: '这条线路播放失败',

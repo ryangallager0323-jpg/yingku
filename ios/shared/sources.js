@@ -1,7 +1,6 @@
-// 影库轻应用的片源白名单。默认启用 11 个；猫台、红牛留作手动备用。
+// 影库轻应用的片源白名单。默认启用 10 个；猫台、红牛留作手动备用。豪豪(hhzy) 的 hhm3u8 在 iPhone 原生播放报格式/源不支持，已移除。
 // relay: true 表示该源经同源 Pages Function 取目录（源站没有 CORS 头）；视频流仍由手机直连 CDN。
 export const BUILTIN_SOURCES = Object.freeze([
-  { id: 'hhzy', name: '豪豪', api: 'https://hhzyapi.com/api.php/provide/vod', enabled: true, relay: true },
   { id: '360zy', name: '360', api: 'https://www.360zy.com/api.php/provide/vod', enabled: true, relay: true },
   { id: 'zuidazy', name: '最大', api: 'https://api.zuidapi.com/api.php/provide/vod', enabled: true, relay: true },
   { id: 'wujin', name: '无尽', api: 'https://api.wujinapi.me/api.php/provide/vod', enabled: true, relay: true },

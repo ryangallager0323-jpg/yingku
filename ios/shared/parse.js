@@ -103,13 +103,17 @@ export function normalizeItem(raw, source) {
   const blurb = stripHtml(raw.vod_blurb || raw.vod_content || raw.vod_plot || raw.vod_tag || '').slice(0, 420);
   const score = Number(raw.vod_score ?? raw.score ?? 0);
   const lines = parsePlayLines(raw.vod_play_from, raw.vod_play_url);
+  const posterText = stripHtml(raw.vod_pic ?? raw.pic ?? raw.cover ?? '');
+  const poster = toHttpsImage(posterText);
+  const posterSource = posterText.startsWith('//') ? 'https:' + posterText : (/^https?:\/\//i.test(posterText) ? posterText : poster);
   return {
     key: source.id + ':' + id,
     id,
     title,
     year,
     remarks,
-    poster: toHttpsImage(raw.vod_pic ?? raw.pic ?? raw.cover ?? ''),
+    poster,
+    posterSource,
     type: stripHtml(raw.type_name ?? raw.type ?? '').slice(0, 24),
     area: stripHtml(raw.vod_area ?? raw.area ?? '').slice(0, 20),
     lang: stripHtml(raw.vod_lang ?? raw.lang ?? '').slice(0, 20),
