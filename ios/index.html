@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="yingku-relay-mode" content="public">
+  <title>影库 · 随身播放</title>
+  <meta name="description" content="影库轻应用：聚合采集源目录，手机直连播放 HLS/MP4，不占服务器视频流量。">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="影库">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pc.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span class="ambient-one"></span><span class="ambient-two"></span></div>
+  <div class="bg-sign" aria-hidden="true">
+    <span class="bg-sign-big">Ryanphotograph</span>
+    <span class="bg-sign-line"></span>
+    <span class="bg-sign-small">Ryanphotograph</span>
+  </div>
+
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark"><img src="icons/icon-192.png" alt=""></span>
+        <span class="brand-copy">
+          <span class="brand-title">影库 <small id="brandEdition">LIGHT</small></span>
+          <span class="brand-sub" id="headerSub">随身影视库 · 视频直连</span>
+        </span>
+      </div>
+      <span class="brand-sign" aria-hidden="true">Ryanphotograph</span>
+      <button type="button" class="icon-btn" id="openSourcesBtn" aria-label="片源管理" title="片源管理">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </header>
+
+    <main class="main" id="main">
+      <section class="view" id="discoverView" aria-label="发现">
+        <form class="search-box" id="searchForm" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索电影、剧集、演员" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="搜索影视">
+          <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索" hidden>×</button>
+          <button type="submit" class="search-submit">搜索</button>
+        </form>
+
+        <section class="desktop-hero" aria-label="影库推荐">
+          <div class="desktop-hero-copy">
+            <p class="hero-kicker">多源聚合 · 本地播放</p>
+            <h1>海内外剧集与电影</h1>
+            <p class="hero-desc">聚合已启用片源，按清晰度与线路排序，在桌面大屏直接播放。</p>
+            <div class="hero-pills" aria-hidden="true"><span>多源并行检索</span><span>HLS 宽屏播放</span><span>收藏与续播</span></div>
+          </div>
+          <span class="hero-credit" aria-hidden="true">Ryanphotograph</span>
+        </section>
+
+        <div class="source-strip" id="sourceStrip" aria-label="当前启用的片源"></div>
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" id="feedEyebrow">DISCOVER</p>
+            <h2 id="feedTitle">最近更新</h2>
+          </div>
+          <button type="button" class="ghost-btn" id="refreshBtn" aria-label="刷新">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.7-4M4 5v4h4M4 13a8 8 0 0 0 14.7 4M20 19v-4h-4"/></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+
+        <div class="notice-bar" id="noticeBar" role="status" hidden></div>
+        <div class="media-grid" id="mediaGrid" aria-live="polite"></div>
+        <div class="empty-state" id="feedEmpty" hidden>
+          <div class="empty-art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="10"/><path d="m27 24 13 8-13 8Z" class="fill"/><path d="M8 23h48M8 41h48" opacity=".35"/></svg></div>
+          <h3 id="feedEmptyTitle">暂时没有内容</h3>
+          <p id="feedEmptyText">检查网络，或到片源管理里换一个可用片源。</p>
+          <button type="button" class="secondary-btn" id="emptyRetryBtn">重新加载</button>
+        </div>
+      </section>
+
+      <section class="view" id="favoritesView" aria-label="收藏" hidden>
+        <div class="page-heading">
+          <p class="eyebrow">COLLECTION</p>
+          <h2>我的收藏</h2>
+          <p id="favCount">收藏喜欢的影片，之后从这里继续看。</p>
+        </div>
+        <div class="media-grid" id="favGrid"></div>
+        <div class="empty-state" id="favEmpty" hidden>
+          <div class="empty-art heart-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 15-22 28-22 28Z"/></svg></div>
+          <h3>还没有收藏</h3>
+          <p>打开一部影片，点一下「收藏」就会出现在这里。</p>
+        </div>
+      </section>
+
+      <section class="view" id="profileView" aria-label="我的" hidden>
+        <div class="page-heading">
+          <p class="eyebrow">LIBRARY</p>
+          <h2>我的片库</h2>
+        </div>
+
+        <div class="stat-row">
+          <button type="button" class="stat-card" id="statFavorites"><strong id="statFavCount">0</strong><span>收藏</span></button>
+          <button type="button" class="stat-card" id="statHistory"><strong id="statHistoryCount">0</strong><span>看过</span></button>
+          <button type="button" class="stat-card" id="statSources"><strong id="statSourceCount">0</strong><span>启用片源</span></button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>播放记录</h3>
+            <button type="button" class="text-btn" id="clearHistoryBtn">清空</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+          <div class="empty-inline" id="historyEmpty">还没有播放记录，去发现页选一部片开始吧。</div>
+        </section>
+
+        <section class="panel menu-panel">
+          <button type="button" class="menu-row" id="profileSourcesBtn">
+            <span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+            <span class="menu-copy"><strong>片源管理</strong><small>启用、检测或添加采集源</small></span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <a class="menu-row" id="installMenuLink" href="install.html">
+            <span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 7v7m0 0-3-3m3 3 3-3M10 18h4"/></svg></span>
+            <span class="menu-copy"><strong>安装到主屏幕</strong><small>PWA 添加到主屏幕 / WebClip 描述文件</small></span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+          <button type="button" class="menu-row" id="aboutBtn">
+            <span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg></span>
+            <span class="menu-copy"><strong>关于影库轻应用</strong><small>纯前端直连 · 数据只在本机</small></span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </section>
+        <p class="footnote" id="appFootnote">影库 Light 1.1 · 只做目录聚合与播放入口，不托管视频文件。</p>
+      </section>
+      <div class="page-sign" aria-hidden="true"><span>Ryanphotograph</span></div>
+    </main>
+
+    <nav class="tab-bar" aria-label="主导航">
+      <button type="button" class="tab is-active" data-tab="discover">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" class="fill"/></svg>
+        <span>发现</span>
+      </button>
+      <button type="button" class="tab" data-tab="favorites">
+        <span class="tab-icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20Z"/></svg><em id="favBadge" hidden>0</em></span>
+        <span>收藏</span>
+      </button>
+      <button type="button" class="tab" data-tab="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 详情页 -->
+  <section class="screen detail-screen" id="detailView" aria-label="影片详情" aria-hidden="true">
+    <div class="screen-top">
+      <button type="button" class="circle-btn" id="detailBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <span class="screen-top-title">影片详情</span>
+      <span class="screen-sign" aria-hidden="true">Ryanphotograph</span>
+    </div>
+    <div class="detail-scroll" id="detailScroll">
+      <div class="detail-hero">
+        <div class="detail-backdrop" id="detailBackdrop" aria-hidden="true"></div>
+        <div class="detail-hero-inner">
+          <div class="detail-poster">
+            <img id="detailPoster" alt="" referrerpolicy="no-referrer">
+            <span class="poster-fallback" id="detailPosterFallback" hidden></span>
+          </div>
+          <div class="detail-headline">
+            <div class="detail-badges" id="detailBadges"></div>
+            <h2 id="detailTitle"></h2>
+            <p id="detailMeta" class="detail-meta"></p>
+            <div class="detail-score" id="detailScore" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-content">
+        <div class="tag-row" id="detailTags"></div>
+        <p class="detail-blurb" id="detailBlurb"></p>
+        <div class="detail-actions">
+          <button type="button" class="primary-btn" id="playFirstBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z" class="fill"/></svg>
+            <span id="playFirstLabel">立即播放</span>
+          </button>
+          <button type="button" class="secondary-btn" id="favToggleBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20Z"/></svg>
+            <span id="favToggleLabel">收藏</span>
+          </button>
+        </div>
+        <div class="detail-info" id="detailInfo"></div>
+        <div class="no-play" id="detailNoPlay" hidden></div>
+        <div id="detailLinesWrap">
+          <div class="sub-head"><h3>播放线路</h3><span id="detailLineCount"></span></div>
+          <div class="chip-row" id="detailLineTabs"></div>
+          <div class="sub-head ep-head"><h3>选集</h3><span id="detailEpCount"></span></div>
+          <div class="episode-grid" id="detailEpisodeGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 播放器 -->
+  <section class="screen player-screen" id="playerView" aria-label="播放器" aria-hidden="true">
+    <div class="player-top">
+      <button type="button" class="circle-btn" id="playerBack" aria-label="关闭播放器并返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="player-title-wrap">
+        <strong id="playerTitle"></strong>
+        <span id="playerMeta"></span>
+      </div>
+      <span class="screen-sign player-sign-top" aria-hidden="true">Ryanphotograph</span>
+      <span class="direct-badge"><i></i>直连</span>
+    </div>
+    <div class="video-shell">
+      <video id="video" playsinline webkit-playsinline controls preload="metadata"></video>
+      <div class="video-overlay" id="videoOverlay" hidden>
+        <span class="spinner" id="videoSpinner" aria-hidden="true"></span>
+        <strong id="videoOverlayTitle">正在连接源站…</strong>
+        <p id="videoOverlayText"></p>
+        <div class="overlay-actions" id="videoOverlayActions" hidden>
+          <button type="button" class="primary-small" id="retryBtn">重试</button>
+          <button type="button" class="secondary-small" id="nextLineBtn" hidden>换线路</button>
+        </div>
+      </div>
+    </div>
+    <div class="player-body">
+      <div class="notice-bar" id="playerNotice" hidden></div>
+      <div class="player-actions">
+        <button type="button" class="secondary-btn" id="prevEpBtn">上一集</button>
+        <button type="button" class="primary-btn" id="nextEpBtn">下一集</button>
+        <button type="button" class="secondary-btn" id="toggleEpisodesBtn" aria-expanded="true">收起选集</button>
+      </div>
+      <div id="playerEpisodesPanel">
+        <div class="sub-head"><h3>切换线路</h3><span id="playerLineSummary"></span></div>
+        <div class="chip-row" id="playerLineTabs"></div>
+        <div class="sub-head ep-head"><h3>选集</h3><span id="playerEpSummary"></span></div>
+        <div class="episode-grid compact" id="playerEpisodeGrid"></div>
+      </div>
+      <details class="player-help">
+        <summary>播放不了？</summary>
+        <p>影库只做直连播放：优先选带 m3u8 / mp4 的直链线路。遇到需要网页解析、登录或仅 HTTP 的线路时，换片源或换线路再试。全屏和画中画由当前设备的播放控件提供。</p>
+      </details>
+      <div class="page-sign player-sign" aria-hidden="true"><span>Ryanphotograph</span></div>
+    </div>
+  </section>
+
+  <!-- 片源管理 -->
+  <div class="sheet-layer" id="sourcesSheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close-sheet="sourcesSheet"></div>
+    <section class="sheet-panel" role="dialog" aria-modal="true" aria-label="片源管理">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div><p class="eyebrow">SOURCES</p><h2>片源管理</h2></div>
+        <button type="button" class="circle-btn small" data-close-sheet="sourcesSheet" aria-label="关闭片源管理">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="sheet-desc">内置片源目录经同源转发获取；视频仍由本机直连源站 CDN，不走服务器流量。</p>
+      <div class="source-toolbar">
+        <button type="button" class="secondary-small" id="testSourcesBtn">检测已启用片源</button>
+        <span id="sourceSummary"></span>
+      </div>
+      <div class="sources-list" id="sourcesList"></div>
+      <form class="add-source-form" id="addSourceForm">
+        <p class="form-title">添加自定义片源</p>
+        <div class="form-row">
+          <input id="addSourceName" type="text" maxlength="24" placeholder="名称（可选）" autocomplete="off">
+          <input id="addSourceUrl" type="url" inputmode="url" placeholder="https://.../api.php/provide/vod" required autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <button type="submit" class="primary-btn full">添加片源</button>
+      </form>
+      <p class="sheet-tip">自定义源需要允许浏览器跨域（CORS）且为 HTTPS；未加入内置转发白名单。仅支持 MacCMS JSON 采集接口。</p>
+      <p class="sheet-sign" aria-hidden="true">Ryanphotograph</p>
+    </section>
+  </div>
+
+  <!-- 关于 -->
+  <div class="sheet-layer" id="aboutSheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close-sheet="aboutSheet"></div>
+    <section class="sheet-panel compact-sheet" role="dialog" aria-modal="true" aria-label="关于影库">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div><p class="eyebrow">ABOUT</p><h2>影库 Light</h2></div>
+        <button type="button" class="circle-btn small" data-close-sheet="aboutSheet" aria-label="关闭关于">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="about-body">
+        <div class="about-row"><span>版本</span><strong id="aboutVersion">1.1.0 · PWA / WebClip</strong></div>
+        <div class="about-row"><span>架构</span><strong id="aboutArch">静态前端 + 视频直连源站</strong></div>
+        <div class="about-row"><span>目录接口</span><strong id="aboutCatalog">Pages Function 转发</strong></div>
+        <div class="about-row"><span>隐私</span><strong>收藏、历史只存在本机</strong></div>
+        <div class="about-row"><span>署名</span><strong>Ryanphotograph</strong></div>
+        <p>影库不存储视频文件，不代理视频流量。片源来自第三方公开采集接口，播放可用性取决于源站状态和网络环境。</p>
+        <p class="sheet-sign" aria-hidden="true">Ryanphotograph</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><div class="noscript">影库轻应用需要启用 JavaScript 才能搜索和播放。</div></noscript>
+  <script src="vendor/hls.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>安装影库到主屏幕</title>
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="影库">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .install-page { position: relative; z-index: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: calc(14px + var(--safe-top)) max(18px, var(--safe-right)) calc(36px + var(--safe-bottom)) max(18px, var(--safe-left)); }
+    .install-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .back-link { display: inline-flex; align-items: center; gap: 4px; padding: 8px 2px; color: #9ca3b5; font-size: 12.5px; }
+    .install-sign { border-left: 0; padding-left: 0; margin-left: 0; color: rgba(232, 236, 243, .5); }
+    .install-page .page-sign { margin: 22px 0 16px; }
+    .install-hero { padding: 24px 4px 25px; text-align: center; }
+    .install-hero .app-icon { width: 92px; height: 92px; margin: 0 auto 18px; overflow: hidden; border-radius: 25px; box-shadow: 0 20px 45px rgba(255, 106, 61, .24), 0 0 0 1px rgba(255, 255, 255, .09); transform: rotate(-3deg); }
+    .install-hero .app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .install-hero h1 { margin: 0 0 10px; color: #fffaf4; font-size: 29px; line-height: 1.2; font-weight: 820; letter-spacing: -.02em; }
+    .install-hero p { max-width: 330px; margin: 0 auto; color: #989fb1; font-size: 13px; line-height: 1.7; }
+    .install-card { margin-bottom: 13px; padding: 18px 17px; border: 1px solid var(--line); border-radius: 21px; background: linear-gradient(155deg, rgba(28, 31, 43, .94), rgba(16, 19, 27, .94)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+    .install-card.recommended { border-color: rgba(255, 131, 81, .22); background: radial-gradient(circle at 100% 0, rgba(255, 106, 61, .11), transparent 40%), linear-gradient(155deg, rgba(29, 31, 42, .96), rgba(16, 19, 27, .95)); }
+    .step-tag { display: inline-block; margin-bottom: 9px; padding: 4px 8px; border-radius: 6px; background: rgba(255, 106, 61, .13); color: #ffad89; font-size: 10px; line-height: 1.25; font-weight: 700; letter-spacing: .05em; }
+    .install-card h2 { margin: 0 0 7px; color: #f7f3ec; font-size: 19px; line-height: 1.3; font-weight: 740; }
+    .install-card > p { margin: 0 0 12px; color: #989fb1; font-size: 12.5px; line-height: 1.68; }
+    .install-steps { display: flex; flex-direction: column; gap: 11px; margin: 13px 0 0; padding: 0; list-style: none; counter-reset: install-step; }
+    .install-steps li { position: relative; min-height: 27px; padding-left: 37px; color: #aeb4c4; font-size: 12.5px; line-height: 1.7; counter-increment: install-step; }
+    .install-steps li::before { content: counter(install-step); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid rgba(255, 255, 255, .085); border-radius: 9px; background: rgba(255, 255, 255, .045); color: #ffab86; font-size: 11px; font-weight: 750; line-height: 1; }
+    .install-steps b { color: #f0ebe3; font-weight: 650; }
+    .download-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin: 13px 0 15px; padding: 9px 14px; border-radius: 15px; background: linear-gradient(135deg, #ff6a3d, #ff8e59); color: #fff; font-size: 14px; line-height: 1.3; font-weight: 750; text-align: center; box-shadow: 0 10px 25px rgba(255, 106, 61, .23); }
+    .download-btn:active { transform: scale(.98); }
+    .download-btn svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .install-note { margin: 16px 0 0 !important; padding: 11px 12px; border: 1px solid rgba(255, 188, 122, .12); border-radius: 12px; background: rgba(255, 188, 122, .055); color: #c9b393 !important; font-size: 11px !important; line-height: 1.7 !important; }
+    .install-faq { margin-top: 22px; }
+    .install-faq h2 { margin: 0 0 9px 3px; color: #d8d4ce; font-size: 14px; font-weight: 650; }
+    .install-faq details { margin-bottom: 7px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .055); border-radius: 13px; background: rgba(255, 255, 255, .028); }
+    .install-faq summary { color: #d3d6e0; font-size: 12.5px; line-height: 1.5; font-weight: 580; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .install-faq summary::-webkit-details-marker { display: none; }
+    .install-faq summary::after { content: "+"; color: #ff9c75; font-size: 18px; font-weight: 400; line-height: 1; }
+    .install-faq details[open] summary::after { content: "−"; }
+    .install-faq details p { margin: 9px 0 0; color: #9299ab; font-size: 12px; line-height: 1.72; }
+    .install-foot { margin: 22px 0 0; text-align: center; color: #656c80; font-size: 10.5px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span class="ambient-one"></span><span class="ambient-two"></span></div>
+  <div class="bg-sign" aria-hidden="true">
+    <span class="bg-sign-big">Ryanphotograph</span>
+    <span class="bg-sign-line"></span>
+    <span class="bg-sign-small">Ryanphotograph</span>
+  </div>
+  <main class="install-page">
+    <div class="install-topline"><a class="back-link" href="./">‹ 返回影库</a><span class="brand-sign install-sign" aria-hidden="true">Ryanphotograph</span></div>
+    <section class="install-hero">
+      <div class="app-icon"><img src="icons/icon-192.png" alt="影库图标"></div>
+      <p class="eyebrow">IOS LIGHT APP</p>
+      <h1>把影库放到主屏幕</h1>
+      <p>无需 App Store，也无需等待签名。两种方式任选其一，推荐先用第一种。</p>
+    </section>
+
+    <section class="install-card recommended">
+      <span class="step-tag">方式一 · 推荐 · 不需要描述文件</span>
+      <h2>PWA 添加到主屏幕</h2>
+      <p>由 Safari 原生支持，离线缓存、收藏和历史都保存在你自己的手机上。</p>
+      <ol class="install-steps">
+        <li>用 iPhone 的 <b>Safari 浏览器</b>打开当前页面，不要用微信内置浏览器。</li>
+        <li>点底部中间的 <b>分享按钮</b>（方框向上箭头）。</li>
+        <li>在菜单里下滑，点 <b>“添加到主屏幕”</b>，再点右上角 <b>“添加”</b>。</li>
+        <li>回到主屏幕，点击新的 <b>影库</b> 图标即可全屏使用。</li>
+      </ol>
+    </section>
+
+    <section class="install-card">
+      <span class="step-tag">方式二 · WebClip 全屏图标</span>
+      <h2>下载描述文件安装</h2>
+      <p>安装后桌面会出现“影库”图标，点开直接全屏打开，不显示地址栏。文件中只包含一个主屏快捷方式、名称和图标。</p>
+      <a class="download-btn" href="downloads/yingku.mobileconfig" download="yingku.mobileconfig">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        下载 WebClip 描述文件
+      </a>
+      <ol class="install-steps">
+        <li>点上面的按钮，弹窗选择 <b>“允许”</b> 下载描述文件。</li>
+        <li>打开 iPhone <b>设置</b>，点顶部的 <b>“已下载描述文件”</b>（不同系统在 <b>通用 → VPN 与设备管理</b>）。</li>
+        <li>选择 <b>影库 WebClip</b>，点右上角 <b>“安装”</b>，输入锁屏密码并按提示确认。</li>
+        <li>回到主屏幕，打开新出现的 <b>影库</b> 图标。</li>
+      </ol>
+      <p class="install-note">自建描述文件没有企业证书签名时，iOS 会标为“未验证”或提示未签名，这是正常现象。它代表网页快捷方式，不会安装未知应用二进制。</p>
+    </section>
+
+    <section class="install-faq">
+      <h2>常见问题</h2>
+      <details>
+        <summary>PWA 和 WebClip 应该选哪个？</summary>
+        <p>优先选 PWA：在 Safari 里添加到主屏幕，不涉及安装描述文件，后续更新自动生效。想要“点下载按钮就能装图标”的体验，再用 WebClip。两者打开的是同一套影库轻应用。</p>
+      </details>
+      <details>
+        <summary>为什么 WebClip 会显示未验证？</summary>
+        <p>描述文件未经 Apple 开发者证书签名时，系统会给出未验证提示。自用可以选择继续安装；以后想消除提示，需要用受信任的证书签名后重新生成描述文件。</p>
+      </details>
+      <details>
+        <summary>怎么更新或删除？</summary>
+        <p>影库是网页应用，页面更新后重新打开即可，无需重新安装。删除时移除主屏图标；WebClip 还可到“设置 → 通用 → VPN 与设备管理”里移除影库描述文件。</p>
+      </details>
+      <details>
+        <summary>为什么视频能播，但有些片源搜不到？</summary>
+        <p>内置片源的目录由免费同源函数转发，视频由手机直连源站 CDN。个别片源失效、限速或只提供 HTTP/网页解析线路时，换一条线路、开启备用片源，或使用同片的其他片源即可。</p>
+      </details>
+    </section>
+    <div class="page-sign" aria-hidden="true"><span>Ryanphotograph</span></div>
+    <p class="install-foot">影库 Light · 静态 PWA / WebClip · 数据保存在本机</p>
+  </main>
+</body>
+</html>
