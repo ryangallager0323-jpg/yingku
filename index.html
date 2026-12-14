@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>影库 · Mac 影视聚合播放器</title>
-<meta name="description" content="影库：Mac 桌面影视聚合播放器。多源并行检索、HLS 原生播放、边下边放、离线下载。免费下载。" />
+<title>影库 · Mac 影视播放器 + iOS 轻量版下载</title>
+<meta name="description" content="影库下载页：macOS 桌面影视聚合播放器，以及 iOS 轻量版（PWA / WebClip）部署包。下载选项明确区分 macOS 端与 iOS 端。" />
 <style>
   :root{
     --bg:#0b0d12; --bg2:#12161f; --card:#161b26; --card2:#1d2431;
@@ -59,6 +59,23 @@
   .divider{display:flex;align-items:center;gap:14px;color:rgba(232,236,243,.3);margin:40px 0 8px}
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
   .divider span{font:600 10.5px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.5em;text-transform:uppercase}
+  /* ---------- iOS 轻量版下载区（与 macOS 入口明确区分） ---------- */
+  #ios,#ios-install{scroll-margin-top:18px}
+  .btn.ios-btn{background:linear-gradient(135deg,#3b82f6,#6366f1);box-shadow:0 6px 18px rgba(59,130,246,.24)}
+  .platform-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+  .platform-tag.ios{background:rgba(79,140,255,.16);color:#a9c5ff;border:1px solid rgba(79,140,255,.38)}
+  .platform-tag.mac{background:rgba(255,106,61,.14);color:#ffb394;border:1px solid rgba(255,106,61,.3)}
+  .ios-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .ios-head h2{margin:0}
+  .ios-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.95fr);gap:20px;padding:22px;border:1px solid rgba(79,140,255,.25);border-radius:20px;background:radial-gradient(560px 260px at 0 0,rgba(79,140,255,.14),transparent 70%),linear-gradient(135deg,#141b2c,#10141d)}
+  .ios-lead{margin:0 0 16px;color:#c8d0df;line-height:1.75}
+  .ios-lead b{color:#fff}
+  .platform-compare{display:flex;flex-direction:column;justify-content:center;gap:10px;padding-left:18px;border-left:1px solid rgba(255,255,255,.08)}
+  .platform-compare>div{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(7,10,16,.35)}
+  .platform-compare b{font-size:13px}
+  .platform-compare small{grid-column:2;color:var(--dim);font-size:11.5px;line-height:1.45}
+  .ios-install{border:1px solid rgba(79,140,255,.2);border-radius:16px;background:rgba(79,140,255,.045);padding:16px 20px;margin-top:2px}
+  @media (max-width:760px){.ios-card{grid-template-columns:1fr;padding:18px}.platform-compare{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}.ios-install{padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -71,23 +88,46 @@
 
   <div class="hero">
     <div class="hero-mark">Ryanphotograph</div>
-    <div class="kicker">macOS · Apple Silicon</div>
+    <div class="kicker">macOS · Apple Silicon ｜ 另提供 iOS 轻量版</div>
     <h1>影库 —— 把片源聚合到一块屏幕上</h1>
     <p class="lead">多源并行检索、线路与选集、本机 HLS 播放、边下边放、离线下载。装好即可用，源可以自己加。</p>
     <div class="cta">
-      <a class="btn" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip" download>下载轻量版 · 180 KB</a>
-      <a class="btn ghost" href="#full">完整版 · 国内 CDN</a>
-      <a class="btn ghost" href="#install">安装说明</a>
-      <a class="btn ghost" href="#shots">看截图</a>
+      <a class="btn" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip" download>下载 macOS 轻量版 · 183 KB</a>
+      <a class="btn ios-btn" href="downloads/yingku-light-1.1.0.zip" download>下载 iOS 轻量版 · 487 KB</a>
+      <a class="btn ghost" href="#ios">iOS 版说明</a>
+      <a class="btn ghost" href="#install">macOS 安装</a>
+      <a class="btn ghost" href="#full">macOS 完整版</a>
     </div>
     <p class="meta">
-      版本 <b>1.0.2</b> · 轻量版 183 KB（自动拉运行时）/ 完整版 115 MB · 需要 macOS 12+ / Apple Silicon ·
+      <b>macOS 端</b> 1.0.2 · 轻量版 183 KB（自动拉运行时）/ 完整版 115 MB · macOS 12+ / Apple Silicon ·
+      <b>iOS 端</b> 轻量版 1.1.0 · 487 KB · PWA / WebClip<br/>
       完整版 SHA-256 <code>b4faf773…708bb1</code>（见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
     </p>
   </div>
 
+  <section id="ios">
+    <div class="ios-head">
+      <span class="platform-tag ios">iOS</span>
+      <h2>iOS 轻量版（iPhone / iPad）</h2>
+    </div>
+    <div class="ios-card">
+      <div>
+        <p class="ios-lead"><b>这个下载选项下载的是 iOS 端版本，不是 macOS 安装包。</b> iOS 轻量版是给 iPhone / iPad Safari 用的 PWA / WebClip 全屏轻应用：无需 App Store，也没有签名 IPA；进入主屏幕后像 App 一样打开。</p>
+        <div class="cta">
+          <a class="btn ios-btn" href="downloads/yingku-light-1.1.0.zip" download>下载 iOS 轻量版 · 487 KB</a>
+          <a class="btn ghost" href="#ios-install">看 iOS 安装步骤</a>
+        </div>
+        <p class="meta">文件：<code>yingku-light-1.1.0.zip</code>（约 0.48 MB）· 适用 iPhone / iPad Safari · 内含 PWA 静态前端、WebClip 描述文件生成器、免费 Cloudflare Pages 部署文件与安装说明。Mac 用户请下载上面的 <b>macOS 轻量版 / 完整版</b>。</p>
+      </div>
+      <div class="platform-compare" aria-label="平台下载区分">
+        <div><span class="platform-tag mac">macOS</span><b>Mac 桌面端</b><small>macOS 轻量版 183 KB / 完整版 115 MB</small></div>
+        <div><span class="platform-tag ios">iOS</span><b>iPhone / iPad 端</b><small>iOS 轻量版 487 KB · PWA / WebClip</small></div>
+      </div>
+    </div>
+  </section>
+
   <section id="changelog">
-    <h2>1.0.2 更新了什么</h2>
+    <h2>macOS 1.0.2 更新了什么</h2>
     <div class="grid">
       <div class="feat"><b>时间轴 = 整集片长</b><span>边下边放不再只显示缓存到的那几分钟，时间轴就是全片（如 55:31），可以拖到任意位置。</span></div>
       <div class="feat"><b>任意跳转</b><span>拖到没缓存的位置会「现场取那一片」，只等你落点那一段，中间的不重复下载。</span></div>
@@ -121,10 +161,10 @@
   </section>
 
   <section id="install">
-    <h2>安装</h2>
-    <h3 style="font-size:15px;margin:0 0 8px">推荐：轻量版（177 KB，10 秒装好）</h3>
+    <h2>macOS 安装</h2>
+    <h3 style="font-size:15px;margin:0 0 8px">推荐：macOS 轻量版（183 KB，10 秒装好）</h3>
     <ol class="steps">
-      <li>点「下载轻量版」，解压得到 <code>yingku-1.0.2-lite/</code>。</li>
+      <li>点「下载 macOS 轻量版」，解压得到 <code>yingku-1.0.2-lite/</code>。</li>
       <li>双击 <code>install.command</code>（若被拦：右键 → 打开）。也可以在终端里跑：</li>
     </ol>
     <code class="cmd">cd ~/Downloads/yingku-1.0.2-lite &amp;&amp; bash install.sh</code>
@@ -134,7 +174,7 @@
     <ol class="steps" start="3">
       <li>脚本会从 <b>cdn.npmmirror.com</b> 拉 Electron 运行时（约 122MB，实测 16–20MB/s，几秒钟），拼装并安装到 <code>/Applications/影库.app</code>，然后自动启动。</li>
     </ol>
-    <h3 style="font-size:15px;margin:22px 0 8px">或者：完整版（120 MB，不走脚本）</h3>
+    <h3 style="font-size:15px;margin:22px 0 8px">或者：macOS 完整版（120 MB，不走脚本）</h3>
     <ol class="steps">
       <li>点「完整版 120 MB」下载 zip → 解压 → 把「影库.app」拖进 <code>/Applications</code>。</li>
       <li>第一次打开：右键 → 打开（ad-hoc 签名，未公证）。</li>
@@ -142,11 +182,26 @@
     <p class="meta">⚠️ 实测本机直连 GitHub 下载约 <b>34 KB/s</b>（完整版要 1 小时），所以国内建议用轻量版：运行时走国内镜像，只要几秒。</p>
     <p class="meta">如果提示「已损坏」或「无法验证开发者」，执行一次：</p>
     <code class="cmd">xattr -dr com.apple.quarantine /Applications/影库.app</code>
-    <p class="meta">系统要求：macOS 12 及以上、Apple Silicon（arm64）。Intel Mac 需自行重新打包。</p>
+    <p class="meta">系统要求：macOS 12 及以上、Apple Silicon（arm64）。Intel Mac 需自行重新打包。iPhone / iPad 请使用下方的 <a href="#ios-install">iOS 轻量版安装步骤</a>，不要下载 macOS 安装包。</p>
+  </section>
+
+  <section id="ios-install">
+    <div class="ios-head">
+      <span class="platform-tag ios">iOS</span>
+      <h2>iOS 轻量版安装（iPhone / iPad）</h2>
+    </div>
+    <div class="ios-install">
+      <ol class="steps">
+        <li>点上面的 <b>「下载 iOS 轻量版 · 487 KB」</b>，得到 <code>yingku-light-1.1.0.zip</code>（约 0.48 MB）。这是 iOS 端 PWA / WebClip 的完整部署包，<b>不是</b> macOS 的 <code>.app</code>，也不是可直接侧载的 IPA。</li>
+        <li>在电脑上解压，按包内 <code>README.md</code> 把 <code>dist/</code> 部署到免费的 Cloudflare Pages：<code>npx wrangler pages deploy dist --project-name 你的项目名</code>，得到一个 HTTPS 网址。</li>
+        <li>用 iPhone 的 <b>Safari</b> 打开该网址 → 点“分享” → <b>“添加到主屏幕”</b>，得到 PWA 全屏应用；或打开网址下的 <code>/install.html</code>，点“下载 WebClip 描述文件”安装主屏图标。</li>
+      </ol>
+      <p class="meta">iOS 轻量版需要 HTTPS 网址承载；从本页下载到的是该 iOS 轻应用的部署包与安装说明。部署后可把 HTTPS 网址分享给其他 iPhone 用户，直接“添加到主屏幕”即可使用。</p>
+    </div>
   </section>
 
   <section id="full">
-    <h2>完整版（不想跑安装脚本 / 想存一份离线包）</h2>
+    <h2>macOS 完整版（不想跑安装脚本 / 想存一份离线包）</h2>
     <p class="meta" style="margin-top:0">
       完整版就是「应用 + Electron 运行时」打好包，解压后直接拖进 <code>/Applications</code> 就能用，不需要联网。
       它 115MB，GitHub 直连只有 <b>34 KB/s</b>（要 1 小时）；走国内 CDN 实测 <b>1.9 MB/s</b>，快约 50 倍。
@@ -182,7 +237,9 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
     <details><summary>边下边放的文件会占空间吗？</summary>
       <p>默认看完 / 关播就自动删；「下载」面板里能看到占用并「清空缓存」，也可以在设置里关掉自动删除。路径是 <code>~/Library/Application Support/影库/streams</code>。</p></details>
     <details><summary>下载特别慢？</summary>
-      <p>GitHub 直连在国内很慢（实测 34KB/s）。用「轻量版」：包只有 177KB，运行时从 <code>cdn.npmmirror.com</code> 拉，实测 16–20MB/s，10 秒左右装完。</p></details>
+      <p>GitHub 直连在国内很慢（实测 34KB/s）。Mac 用「macOS 轻量版」：包只有 183KB，运行时从 <code>cdn.npmmirror.com</code> 拉，实测 16–20MB/s，10 秒左右装完。iPhone / iPad 请认准蓝色按钮「下载 iOS 轻量版 · 487 KB」。</p></details>
+    <details><summary>iOS 轻量版和 macOS 版有什么区别？</summary>
+      <p>macOS 版是 Electron 桌面应用（轻量版 183 KB 自动拉运行时，完整版 115 MB）。<b>iOS 轻量版是给 iPhone / iPad 的 PWA / WebClip 网页应用</b>，下载包约 487 KB，不含 Mac 运行时，也不需要 App Store；它需要先按说明部署到 HTTPS 静态托管，然后用 iPhone Safari 添加到主屏幕或安装 WebClip 描述文件。两个下载按钮都各自标明了平台。</p></details>
     <details><summary>能加自己的源吗？</summary>
       <p>可以。「源管理 → 导入新源」，一行一个 MacCMS 采集接口根地址，例如 <code>https://your-host.com/api.php/provide/vod</code>。</p></details>
     <details><summary>这个网站/应用里有没有版权内容？</summary>
@@ -191,7 +248,7 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
 
   <div class="divider"><span>Ryanphotograph</span></div>
   <footer>
-    影库 1.0.2 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
+    影库 · macOS 1.0.2 / iOS 轻量版 1.1.0 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
     © <span id="year"></span> Ryanphotograph
   </footer>
 </div>
