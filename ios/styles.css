@@ -189,7 +189,7 @@ svg { display: block; }
 .history-list { display: flex; flex-direction: column; gap: 2px; }
 .history-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 7px 3px; border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: pointer; }
 .history-item:active { background: rgba(255, 255, 255, .045); }
-.history-thumb { width: 44px; height: 60px; flex: none; overflow: hidden; border-radius: 8px; background: linear-gradient(145deg, #36251f, #161923); box-shadow: 0 4px 10px rgba(0, 0, 0, .24); }
+.history-thumb { position: relative; width: 44px; height: 60px; flex: none; overflow: hidden; border-radius: 8px; background: linear-gradient(145deg, #36251f, #161923); box-shadow: 0 4px 10px rgba(0, 0, 0, .24); }
 .history-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .history-thumb .poster-fallback { padding: 5px; font-size: 20px; }
 .history-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }

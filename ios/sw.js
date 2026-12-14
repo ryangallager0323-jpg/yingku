@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yingku-light-shell-v1.1.0-gh3';
+const CACHE_NAME = 'yingku-light-shell-v1.1.0-gh4';
 const PROFILE_PATH = new URL('./downloads/yingku.mobileconfig', self.registration ? self.registration.scope : self.location.href).pathname;
 const SHELL = [
   './',

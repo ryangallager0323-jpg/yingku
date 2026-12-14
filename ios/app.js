@@ -425,15 +425,16 @@ function makePoster(item) {
   image.decoding = 'async';
   image.referrerPolicy = 'no-referrer';
   fallback.hidden = false;
-  image.hidden = true;
+  // 图片加载期间必须保持可见（由不透明的 fallback 盖住），否则 loading=lazy 的隐藏图片不会发起请求。
   const candidates = posterCandidates(item);
   let candidateIndex = 0;
   const tryNextPoster = () => {
     if (candidateIndex >= candidates.length) { image.hidden = true; fallback.hidden = false; return; }
+    image.hidden = false;
     image.src = candidates[candidateIndex++];
   };
   image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; });
-  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; tryNextPoster(); });
+  image.addEventListener('error', () => { tryNextPoster(); });
   tryNextPoster();
   poster.append(image, fallback);
   if (item.remarks) poster.appendChild(el('span', 'poster-badge', item.remarks));
@@ -706,15 +707,15 @@ function createThumb(entry) {
   image.loading = 'lazy';
   image.referrerPolicy = 'no-referrer';
   fallback.hidden = false;
-  image.hidden = true;
   const candidates = posterCandidates(entry);
   let candidateIndex = 0;
   const tryNextThumb = () => {
     if (candidateIndex >= candidates.length) { image.hidden = true; fallback.hidden = false; return; }
+    image.hidden = false;
     image.src = candidates[candidateIndex++];
   };
   image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; });
-  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; tryNextThumb(); });
+  image.addEventListener('error', () => { tryNextThumb(); });
   tryNextThumb();
   thumb.append(image, fallback);
   return thumb;
@@ -906,7 +907,6 @@ function renderDetail() {
   const lines = detail.lines;
   const img = $('detailPoster');
   const fallback = $('detailPosterFallback');
-  img.hidden = true;
   fallback.hidden = false;
   fallback.textContent = firstChar(item.title);
   const backdrop = $('detailBackdrop');
@@ -921,8 +921,9 @@ function renderDetail() {
       return;
     }
     const posterUrl = detailCandidates[detailCandidateIndex++];
+    img.hidden = false;
     img.onload = () => { img.hidden = false; fallback.hidden = true; backdrop.style.backgroundImage = 'url(' + JSON.stringify(posterUrl) + ')'; };
-    img.onerror = () => { img.hidden = true; fallback.hidden = false; tryNextDetailPoster(); };
+    img.onerror = () => { tryNextDetailPoster(); };
     img.src = posterUrl;
   };
   tryNextDetailPoster();
