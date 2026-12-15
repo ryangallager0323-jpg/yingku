@@ -3,385 +3,439 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>影库 · Windows / Android / macOS / iOS 多端下载</title>
-<meta name="description" content="影库下载页：Windows PC 桌面端、Android 安卓版 APK、macOS 桌面播放器，以及 iOS 版 WebClip 描述文件 / PWA 在线安装。下载选项明确区分平台。" />
+<title>影库 · Windows / Android / macOS / iOS 四端下载</title>
+<meta name="description" content="影库四端下载：Windows PC、Android APK、macOS、iOS WebClip / PWA。全部下载入口一屏直达。" />
+<meta name="theme-color" content="#090a0d" />
 <style>
   :root{
-    --bg:#0b0d12; --bg2:#12161f; --card:#161b26; --card2:#1d2431;
-    --text:#e8ecf3; --dim:#98a2b3; --accent:#ff6a3d; --accent2:#4f8cff;
-    --ok:#3ddc84; --line:#232b3a; --radius:16px;
+    --bg:#08090c; --ink:#f5f0e8; --muted:#aaa8a4; --faint:#777980;
+    --line:rgba(255,255,255,.085); --line-strong:rgba(255,255,255,.16);
+    --accent:#ff7a4d; --gold:#ffc38f; --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box}
+  html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:22px}
   body{
-    margin:0;background:radial-gradient(1200px 700px at 18% -10%,#1a2233 0%,var(--bg) 58%);
-    color:var(--text);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
+    margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:
+      radial-gradient(1050px 620px at 80% -12%,rgba(255,124,76,.145),transparent 62%),
+      radial-gradient(900px 560px at 1% 22%,rgba(78,108,178,.13),transparent 66%),
+      linear-gradient(180deg,#0c0d12 0%,#08090c 66%);
   }
-  a{color:var(--accent2)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  header.top{display:flex;align-items:center;gap:14px;padding:22px 0}
-  .brand{font-weight:800;font-size:20px;letter-spacing:.14em;color:var(--accent)}
-  .signature{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(232,236,243,.34);
-    padding-left:12px;border-left:1px solid rgba(255,255,255,.12)}
-  .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;
-    background:linear-gradient(135deg,#1b2334 0%,#12161f 62%);padding:44px 38px;margin-top:10px}
-  .hero-mark{position:absolute;right:18px;top:50%;transform:translateY(-50%);
-    font:800 clamp(40px,7vw,86px)/1 "Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.06);
-    white-space:nowrap;pointer-events:none;user-select:none}
-  .kicker{color:var(--accent);font-size:12px;letter-spacing:.22em;font-weight:700}
-  h1{margin:10px 0 10px;font-size:clamp(28px,4.4vw,44px);line-height:1.2}
-  .lead{color:var(--dim);max-width:620px;margin:0 0 26px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .cta-break{flex:0 0 100%;width:100%;height:0;margin:0;padding:0}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;
-    background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
-  .btn:hover{filter:brightness(1.08)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
-  .meta{color:var(--dim);font-size:12.5px;margin-top:14px}
-  .meta code{background:#0b0d12;padding:2px 6px;border-radius:6px;color:var(--accent)}
-  section{margin:46px 0}
-  h2{font-size:20px;margin:0 0 16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-  .feat b{display:block;margin-bottom:6px}
-  .feat span{color:var(--dim);font-size:13.5px}
-  .shots{display:grid;grid-template-columns:1fr;gap:16px}
-  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#05070a}
-  .shot img{display:block;width:100%;height:auto}
-  .shot figcaption{color:var(--dim);font-size:12.5px;padding:9px 14px;border-top:1px solid var(--line)}
-  ol.steps{padding-left:22px;color:var(--dim)}
-  ol.steps li{margin:8px 0}
-  code.cmd{display:block;background:#05070a;border:1px solid var(--line);border-radius:10px;
-    padding:10px 14px;color:#d6deea;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:8px 0;overflow-x:auto}
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
-  summary{cursor:pointer;font-weight:600}
-  details p{color:var(--dim);margin:10px 0 0}
-  footer{margin:56px 0 40px;color:var(--dim);font-size:12.5px;text-align:center}
-  .divider{display:flex;align-items:center;gap:14px;color:rgba(232,236,243,.3);margin:40px 0 8px}
-  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
-  .divider span{font:600 10.5px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.5em;text-transform:uppercase}
-  /* ---------- iOS 轻量版下载区（与 macOS 入口明确区分） ---------- */
-  #ios,#ios-install{scroll-margin-top:18px}
-  .btn.ios-btn{background:linear-gradient(135deg,#3b82f6,#6366f1);box-shadow:0 6px 18px rgba(59,130,246,.24)}
-  .platform-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
-  .platform-tag.ios{background:rgba(79,140,255,.16);color:#a9c5ff;border:1px solid rgba(79,140,255,.38)}
-  .platform-tag.mac{background:rgba(255,106,61,.14);color:#ffb394;border:1px solid rgba(255,106,61,.3)}
-  .ios-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .ios-head h2{margin:0}
-  .ios-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.95fr);gap:20px;padding:22px;border:1px solid rgba(79,140,255,.25);border-radius:20px;background:radial-gradient(560px 260px at 0 0,rgba(79,140,255,.14),transparent 70%),linear-gradient(135deg,#141b2c,#10141d)}
-  .ios-lead{margin:0 0 16px;color:#c8d0df;line-height:1.75}
-  .ios-lead b{color:#fff}
-  .platform-compare{display:flex;flex-direction:column;justify-content:center;gap:10px;padding-left:18px;border-left:1px solid rgba(255,255,255,.08)}
-  .platform-compare>div{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(7,10,16,.35)}
-  .platform-compare b{font-size:13px}
-  .platform-compare small{grid-column:2;color:var(--dim);font-size:11.5px;line-height:1.45}
-  .ios-install{border:1px solid rgba(79,140,255,.2);border-radius:16px;background:rgba(79,140,255,.045);padding:16px 20px;margin-top:2px}
-  /* ---------- Windows PC 下载区（百度网盘入口） ---------- */
-  #pc{scroll-margin-top:18px}
-  .btn.pc-btn{background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 6px 20px rgba(20,184,166,.24)}
-  .btn.pc-btn:hover{filter:brightness(1.1);box-shadow:0 8px 26px rgba(20,184,166,.34)}
-  .btn .win-icon{width:17px;height:17px;fill:currentColor;flex:none}
-  .btn:focus-visible,.copy-btn:focus-visible{outline:2px solid #99f6e4;outline-offset:3px}
-  .platform-tag.win{background:rgba(45,212,191,.13);color:#99f6e4;border:1px solid rgba(45,212,191,.35)}
-  .pc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .pc-head h2{margin:0}
-  .pc-card{position:relative;display:grid;grid-template-columns:minmax(0,1.48fr) minmax(270px,.88fr);gap:24px;padding:24px;border:1px solid rgba(45,212,191,.24);border-radius:20px;background:radial-gradient(620px 280px at 0 0,rgba(20,184,166,.13),transparent 70%),linear-gradient(135deg,#101f24,#0f151b 70%);overflow:hidden}
-  .pc-lead{margin:0 0 14px;color:#cdd9de;line-height:1.78}
-  .pc-lead b{color:#f4fffc}
-  .pc-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
-  .pc-tags span{padding:4px 9px;border:1px solid rgba(94,234,212,.16);border-radius:999px;background:rgba(20,184,166,.07);color:#a7dcd4;font-size:11.5px;line-height:1.35}
-  .pc-card .meta code{background:#071012;color:#7eead9}
-  .copy-btn{padding:12px 15px;font-size:13px;color:#d4f7f1;border-color:rgba(94,234,212,.22);background:rgba(20,184,166,.06)}
-  .copy-btn:hover{border-color:rgba(94,234,212,.48);background:rgba(20,184,166,.12)}
-  .copy-btn code{margin-left:3px;padding:2px 7px;border-radius:6px;background:rgba(45,212,191,.16);color:#99f6e4;font:700 13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em}
-  .copy-btn.is-copied{border-color:rgba(94,234,212,.62);background:rgba(20,184,166,.2);color:#effffc}
-  .pc-hash{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:bottom;line-height:1.45}
-  .pc-steps{padding:18px 18px 16px;border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(5,10,13,.4)}
-  .pc-steps h3{margin:0 0 10px;color:#effffc;font-size:14.5px;line-height:1.4}
-  .pc-steps ol{margin:0;padding-left:20px;color:#b9c9ce}
-  .pc-steps li{margin:8px 0;padding-left:2px;font-size:13px;line-height:1.68}
-  .pc-steps code{padding:2px 6px;border-radius:6px;background:#071012;color:#7eead9;font-size:12px}
-  .pc-note{margin:14px 0 0;padding:10px 12px;border:1px solid rgba(255,185,120,.14);border-radius:11px;background:rgba(255,174,92,.055);color:#cdbb9e;font-size:11.5px;line-height:1.7}
-  /* ---------- Android 手机版下载区（独立百度网盘 APK 入口） ---------- */
-  #android{scroll-margin-top:18px}
-  .btn.android-btn{background:linear-gradient(135deg,#34c76f,#159957);box-shadow:0 6px 20px rgba(52,199,111,.25)}
-  .btn.android-btn:hover{filter:brightness(1.1);box-shadow:0 8px 26px rgba(52,199,111,.36)}
-  .btn .android-icon{width:18px;height:18px;fill:currentColor;flex:none}
-  .platform-tag.android{background:rgba(61,220,132,.13);color:#a7f3c9;border:1px solid rgba(61,220,132,.36)}
-  .android-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .android-head h2{margin:0}
-  .android-card{position:relative;display:grid;grid-template-columns:minmax(0,1.48fr) minmax(270px,.88fr);gap:24px;padding:24px;border:1px solid rgba(61,220,132,.24);border-radius:20px;background:radial-gradient(620px 280px at 0 0,rgba(52,199,111,.14),transparent 70%),linear-gradient(135deg,#10231a,#0f1815 70%);overflow:hidden}
-  .android-lead{margin:0 0 14px;color:#cfe0d6;line-height:1.78}
-  .android-lead b{color:#f4fff9}
-  .android-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
-  .android-tags span{padding:4px 9px;border:1px solid rgba(110,231,183,.16);border-radius:999px;background:rgba(52,199,111,.08);color:#aee5c5;font-size:11.5px;line-height:1.35}
-  .android-card .meta code{background:#06120c;color:#8ef0b7}
-  .android-card .copy-btn{padding:12px 15px;font-size:13px;color:#d5f8e2;border-color:rgba(110,231,183,.22);background:rgba(52,199,111,.07)}
-  .android-card .copy-btn:hover{border-color:rgba(110,231,183,.5);background:rgba(52,199,111,.14)}
-  .android-card .copy-btn code{margin-left:3px;padding:2px 7px;border-radius:6px;background:rgba(52,199,111,.17);color:#a7f3c9;font:700 13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em}
-  .android-card .copy-btn.is-copied{border-color:rgba(110,231,183,.65);background:rgba(52,199,111,.22);color:#f2fff8}
-  .android-hash{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:bottom;line-height:1.45}
-  .android-steps{padding:18px 18px 16px;border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(4,12,8,.42)}
-  .android-steps h3{margin:0 0 10px;color:#f2fff8;font-size:14.5px;line-height:1.4}
-  .android-steps ol{margin:0;padding-left:20px;color:#bbcec2}
-  .android-steps li{margin:8px 0;padding-left:2px;font-size:13px;line-height:1.68}
-  .android-steps code{padding:2px 6px;border-radius:6px;background:#06120c;color:#8ef0b7;font-size:12px}
-  .android-note{margin:14px 0 0;padding:10px 12px;border:1px solid rgba(110,231,183,.16);border-radius:11px;background:rgba(52,199,111,.065);color:#a9cdb8;font-size:11.5px;line-height:1.7}
-  @media (max-width:760px){.android-card{grid-template-columns:1fr;gap:18px;padding:18px}.android-steps{padding:15px 15px 14px}.android-card .cta{gap:9px}.android-card .btn{padding:12px 16px}}
-  @media (max-width:760px){.ios-card{grid-template-columns:1fr;padding:18px}.platform-compare{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}.ios-install{padding:14px 16px}.pc-card{grid-template-columns:1fr;gap:18px;padding:18px}.pc-steps{padding:15px 15px 14px}.pc-card .cta{gap:9px}.pc-card .btn{padding:12px 16px}}
-  @media (max-width:760px){.ios-card{grid-template-columns:1fr;padding:18px}.platform-compare{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}.ios-install{padding:14px 16px}.pc-card{grid-template-columns:1fr;gap:18px;padding:18px}.pc-steps{padding:15px 15px 14px}.pc-card .cta{gap:9px}.pc-card .btn{padding:12px 16px}.kicker{font-size:11px;letter-spacing:.14em}}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  ::selection{background:rgba(255,122,77,.28)}
+  .wrap{position:relative;z-index:1;width:min(1320px,calc(100% - 64px));margin:0 auto}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0 8px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,139,99,.38);border-radius:12px;background:linear-gradient(145deg,#1b1d25,#101116);box-shadow:0 0 28px rgba(255,112,70,.11)}
+  .brand-mark svg{width:16px;height:16px;fill:#ff8a5e;margin-left:2px}
+  .brand-name{font-size:21px;line-height:1;font-weight:780;letter-spacing:.16em;color:#fff8f0}
+  .signature{display:flex;align-items:center;gap:12px;font:650 10px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:rgba(245,240,232,.45);white-space:nowrap}
+  .signature::before{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24))}
+  .hero{position:relative;overflow:hidden;padding:34px 0 28px}
+  .hero::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.11),transparent 62%);pointer-events:none}
+  .hero-copy{position:relative;z-index:2;max-width:760px}
+  .eyebrow{display:flex;align-items:center;gap:11px;margin:0 0 15px;color:#ffb18f;font:700 10.5px/1.2 "Helvetica Neue",var(--font);letter-spacing:.25em;text-transform:uppercase}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+  h1{margin:0;font-size:clamp(44px,5.2vw,72px);line-height:1.1;letter-spacing:-.045em;font-weight:760;color:#f9f4ec}
+  h1 .accent{background:linear-gradient(102deg,#ffe0be 0%,#ffa774 46%,#ff7148 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-lead{margin:16px 0 0;color:#a5a4a2;font-size:clamp(13px,1.2vw,15.5px);letter-spacing:.035em}
+  .hero-lead b{color:#ece5db;font-weight:600}
+  .hero-mark{position:absolute;right:-4px;top:50%;transform:translateY(-46%);z-index:0;color:rgba(255,255,255,.038);font:800 clamp(68px,8.8vw,140px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap;pointer-events:none;user-select:none}
+  .downloads{position:relative}
+  .hub-label{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;color:rgba(245,240,232,.44);font:650 9.5px/1.2 var(--font);letter-spacing:.23em;text-transform:uppercase}
+  .hub-label span:last-child{font-weight:500;letter-spacing:.1em;color:rgba(245,240,232,.32)}
+  .platform-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .pass{
+    --tint:#ffb18c;--glow:rgba(255,130,88,.16);--glow2:rgba(255,130,88,.14);
+    position:relative;display:flex;flex-direction:column;min-height:300px;padding:21px;border:1px solid var(--line);border-radius:22px;overflow:hidden;scroll-margin-top:22px;
+    background:linear-gradient(155deg,rgba(255,255,255,.068),rgba(255,255,255,.022) 48%,rgba(255,255,255,.036));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 50px rgba(0,0,0,.17);
+    transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
+  }
+  .pass::before{content:"";position:absolute;left:-1px;top:-1px;width:240px;height:200px;background:radial-gradient(circle at 0 0,var(--glow),transparent 68%);opacity:.8;pointer-events:none;transition:opacity .3s}
+  .pass::after{content:"";position:absolute;left:21px;right:21px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--tint),transparent);opacity:.58}
+  .pass:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.085),0 28px 62px rgba(0,0,0,.3)}
+  .pass:hover::before{opacity:1}
+  .pass.pc{--tint:#6ee7d2;--glow:rgba(45,212,191,.16);--glow2:rgba(94,234,212,.22)}
+  .pass.android{--tint:#8fe3ae;--glow:rgba(74,222,128,.145);--glow2:rgba(110,231,183,.22)}
+  .pass.mac{--tint:#ff9f78;--glow:rgba(255,106,61,.17);--glow2:rgba(255,155,115,.24)}
+  .pass.ios{--tint:#9bbdff;--glow:rgba(79,140,255,.17);--glow2:rgba(147,178,255,.24)}
+  .pass-top{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
+  .pass-no{font:600 9.5px/1 var(--mono);letter-spacing:.06em;color:rgba(245,240,232,.35)}
+  .pass-plat{font:700 9.5px/1 "Helvetica Neue",var(--font);letter-spacing:.2em;color:var(--tint)}
+  .pass-icon{margin-left:auto;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(4,6,9,.28);color:var(--tint)}
+  .pass-icon svg{width:18px;height:18px;fill:currentColor}
+  .pass.mac .pass-icon svg,.pass.ios .pass-icon svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pass-numeral{position:absolute;right:10px;top:40px;font:800 98px/.8 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em;color:rgba(255,255,255,.032);pointer-events:none;user-select:none}
+  .pass-body{position:relative;z-index:2;flex:1;margin-top:27px}
+  .pass h2{margin:0;color:#fcf8f1;font-size:25px;line-height:1.1;letter-spacing:-.025em;font-weight:720}
+  .pass-sub{margin:9px 0 0;color:#bbb8b2;font-size:12.5px;line-height:1.5;font-weight:500}
+  .pass-note{margin:4px 0 0;color:rgba(245,240,232,.43);font-size:11px;line-height:1.5}
+  .pass-actions{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;margin-top:19px}
+  .dl,.link-btn,.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border-radius:12px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,background .22s,border-color .22s,color .22s,box-shadow .22s}
+  .dl{border:1px solid transparent;background:#f2ece2;color:#111316;font-size:13px;font-weight:720;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .dl svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
+  .dl:hover{background:var(--tint);box-shadow:0 12px 30px var(--glow2);transform:translateY(-1px)}
+  .dl:hover svg{transform:translateY(2px)}
+  .dl:focus-visible,.link-btn:focus-visible,.copy-btn:focus-visible,.guide-tab:focus-visible{outline:2px solid var(--tint,var(--accent));outline-offset:3px}
+  .link-btn{min-height:38px;border:1px solid rgba(255,255,255,.085);background:rgba(255,255,255,.032);color:rgba(245,240,232,.82);font-size:12px;font-weight:600}
+  .link-btn:hover{border-color:var(--tint);background:rgba(255,255,255,.052);color:var(--tint)}
+  .copy-btn{min-height:36px;padding:0 10px;gap:7px;border:1px solid rgba(255,255,255,.075);background:rgba(0,0,0,.16);color:rgba(245,240,232,.55);font-size:11px}
+  .copy-btn code{padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.055);color:var(--tint);font:700 12px/1 var(--mono);letter-spacing:.08em}
+  .copy-action{margin-left:auto;color:rgba(245,240,232,.38);font-size:10.5px;transition:color .2s}
+  .copy-btn:hover{border-color:rgba(255,255,255,.17);color:rgba(245,240,232,.82)}
+  .copy-btn:hover .copy-action{color:var(--tint)}
+  .copy-btn.is-copied{border-color:var(--tint);background:rgba(255,255,255,.055);color:var(--ink)}
+  .copy-btn.is-copied code{background:var(--tint);color:#0d1413}
+
+  /* 入场指南 */
+  .guide{margin-top:68px}
+  .section-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+  .section-kicker{margin:0 0 8px;color:var(--accent);font:700 9.5px/1.2 var(--mono);letter-spacing:.19em;text-transform:uppercase}
+  .section-intro h2{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.035em;font-weight:740;color:#f9f4ec}
+  .section-intro p{margin:0;color:#777980;font-size:12px;letter-spacing:.035em}
+  .guide-shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+  .guide-tabs{position:sticky;top:18px;display:flex;flex-direction:column;gap:4px;padding:7px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.022)}
+  .guide-tab{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;border:0;border-radius:12px;background:transparent;color:#8f9199;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+  .guide-tab i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--tab-tint);opacity:.35;transition:opacity .2s,box-shadow .2s}
+  .guide-tab span{margin-left:auto;color:rgba(245,240,232,.26);font:10px/1 var(--mono);letter-spacing:.05em}
+  .guide-tab:hover{color:#e9e4db;background:rgba(255,255,255,.035)}
+  .guide-tab[aria-selected="true"]{color:#fbf7f0;background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .guide-tab[aria-selected="true"] i{opacity:1;box-shadow:0 0 10px var(--tab-tint)}
+  .guide-panels{min-width:0}
+  .guide-panel{position:relative;padding:27px 30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.018) 60%,rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+  .guide-panel[hidden]{display:none}
+  .guide-panel::before{content:"";position:absolute;right:26px;top:25px;width:5px;height:5px;border-radius:50%;background:var(--tint,var(--accent));box-shadow:0 0 14px var(--tint,var(--accent))}
+  .panel-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+  .panel-head span{color:var(--tint,var(--accent));font:700 9.5px/1 var(--mono);letter-spacing:.15em}
+  .panel-head h3{margin:0;color:#f7f2ea;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:690}
+  .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:step}
+  .steps li{counter-increment:step;position:relative;padding-left:38px;color:#b8b5b0;font-size:13.5px;line-height:1.75}
+  .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.04);color:var(--tint,var(--accent));font:10px/1 var(--mono)}
+  .steps b{color:#f0ebe3;font-weight:650}
+  .steps code,.tip code,.guide-panel p code{font-family:var(--mono);font-size:.9em}
+  .steps code,.tip code,.guide-panel p code{padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.24);color:#e7c2ae}
+  .tip{margin:18px 0 0;padding:11px 14px;border-left:2px solid var(--tint,var(--accent));border-radius:0 10px 10px 0;background:rgba(255,255,255,.025);color:#92949c;font-size:12px;line-height:1.75}
+  .hash-details{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.065)}
+  .hash-details summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;color:#858891;font-size:11.5px}
+  .hash-details summary::-webkit-details-marker{display:none}
+  .hash-details summary::before{content:"+";color:var(--tint,var(--accent));font-weight:600}
+  .hash-details[open] summary::before{content:"−"}
+  .hash-details p{margin:9px 0 0;color:#858891;font-size:11.5px;line-height:1.7}
+  .hash-details code{color:#d2b6a6;overflow-wrap:anywhere}
+  .text-link{color:var(--tint,var(--accent));text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16);transition:border-color .2s,color .2s}
+  .text-link:hover{color:#fff;border-bottom-color:var(--tint,var(--accent))}
+  .mac-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .mac-block+.mac-block{padding-left:24px;border-left:1px solid rgba(255,255,255,.07)}
+  .mac-block h4{margin:0 0 6px;color:#f2ede5;font-size:14px;font-weight:650}
+  .mac-block h4 small{margin-left:6px;color:var(--tint,var(--accent));font-size:11px;font-weight:600}
+  .mac-block p{margin:0 0 8px;color:#9c9da4;font-size:12.5px;line-height:1.72}
+  .cmd{display:block;margin:9px 0;padding:11px 13px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#06070a;color:#d6d0c8;font:12px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+  .manual{margin-top:10px}
+  .manual summary{cursor:pointer;color:#8e9098;font-size:11.5px}
+  .manual summary:hover{color:#d8d4ce}
+  .manual .cmd{margin-top:10px;font-size:11px;line-height:1.65}
+
+  /* 界面一瞥 */
+  .frames{margin-top:58px}
+  .frames-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .frame{margin:0;position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#06070a;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
+  .frame:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+  .frame:hover img{transform:scale(1.025);filter:brightness(1.05)}
+  .frame figcaption{display:flex;align-items:center;gap:9px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.06);color:#c5c1bb;font-size:12px;letter-spacing:.03em;background:rgba(13,15,20,.86)}
+  .frame figcaption span{color:rgba(245,240,232,.32);font:10px/1 var(--mono)}
+
+  footer.site-footer{margin:62px 0 32px}
+  .watermark-line{display:flex;align-items:center;gap:16px;color:rgba(245,240,232,.34)}
+  .watermark-line::before,.watermark-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+  .watermark-line span{padding-left:.48em;font:650 10px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.48em;text-transform:uppercase;white-space:nowrap}
+  .footer-base{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:21px;color:rgba(245,240,232,.35);font-size:10.5px;line-height:1.6;letter-spacing:.03em}
+  .footer-base p{margin:0}
+  .footer-base a{color:rgba(245,240,232,.53);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+  .footer-base a:hover{color:#fff;border-bottom-color:var(--accent)}
+
+  @media (max-width:1040px){
+    .wrap{width:min(760px,calc(100% - 36px))}
+    .hero{padding:30px 0 26px}
+    .hero-mark{right:-2px;font-size:clamp(52px,11vw,92px)}
+    .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pass{min-height:286px}
+    .guide-shell{grid-template-columns:1fr}
+    .guide-tabs{position:static;flex-direction:row;padding:5px;border-radius:15px;overflow-x:auto}
+    .guide-tab{justify-content:center;padding:11px 16px;white-space:nowrap}
+    .guide-tab span{display:none}
+  }
+  @media (min-width:1041px) and (max-height:780px){
+    header.top{padding:16px 0 4px}
+    .brand-mark{width:34px;height:34px;border-radius:10px}
+    .brand-name{font-size:19px}
+    .hero{padding:22px 0 18px}
+    .eyebrow{margin-bottom:11px}
+    h1{font-size:clamp(42px,4.7vw,60px)}
+    .hero-lead{margin-top:12px}
+    .hub-label{margin-bottom:9px}
+    .pass{min-height:278px;padding:19px}
+    .pass-body{margin-top:22px}
+    .pass-actions{margin-top:15px}
+    .guide{margin-top:54px}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 28px)}
+    header.top{padding:15px 0 4px;gap:10px}
+    .brand{gap:9px}
+    .brand-mark{width:32px;height:32px;border-radius:10px}
+    .brand-mark svg{width:14px;height:14px}
+    .brand-name{font-size:18px;letter-spacing:.14em}
+    .signature{gap:7px;font-size:8px;letter-spacing:.2em}
+    .signature::before{width:18px}
+    .hero{padding:20px 1px 17px}
+    .eyebrow{gap:8px;margin-bottom:11px;font-size:8.5px;letter-spacing:.17em}
+    .eyebrow::before{width:15px}
+    h1{font-size:clamp(34px,10vw,42px);line-height:1.13;letter-spacing:-.04em}
+    h1 .accent{display:block}
+    .hero-lead{margin-top:11px;font-size:12px;letter-spacing:.02em}
+    .hero-mark{right:0;top:55%;font-size:clamp(32px,9.2vw,40px);color:rgba(255,255,255,.045)}
+    .hub-label{margin-bottom:10px;font-size:8.5px;letter-spacing:.17em}
+    .hub-label span:last-child{display:none}
+    .platform-grid{gap:10px}
+    .pass{min-height:0;padding:13px 12px 12px;border-radius:18px}
+    .pass::after{left:13px;right:13px}
+    .pass-top{gap:6px}
+    .pass-no{font-size:8px}
+    .pass-plat{font-size:8px;letter-spacing:.12em}
+    .pass-icon{width:29px;height:29px;border-radius:9px}
+    .pass-icon svg{width:15px;height:15px}
+    .pass-numeral{right:5px;top:42px;font-size:66px}
+    .pass-body{margin-top:17px}
+    .pass h2{font-size:20px}
+    .pass-sub{margin-top:6px;font-size:10.5px}
+    .pass-note{margin-top:3px;font-size:9.5px}
+    .pass-actions{gap:6px;margin-top:12px}
+    .dl,.link-btn,.copy-btn{min-height:36px;padding:0 7px;gap:5px;border-radius:10px;font-size:11px}
+    .dl svg{width:12px;height:12px}
+    .link-btn{min-height:34px;font-size:10.5px}
+    .copy-btn{min-height:32px;padding:0 7px;gap:5px;font-size:10px}
+    .copy-btn code{padding:3px 4px;font-size:10.5px}
+    .copy-action{font-size:9.5px}
+    .guide{margin-top:44px}
+    .section-intro{align-items:flex-start;flex-direction:column;gap:7px;margin-bottom:15px}
+    .section-kicker{margin-bottom:0;font-size:8.5px}
+    .section-intro h2{font-size:27px}
+    .section-intro p{font-size:11px}
+    .guide-shell{gap:10px}
+    .guide-tabs{border-radius:14px}
+    .guide-tab{padding:10px 14px;font-size:12px}
+    .guide-panel{padding:21px 17px;border-radius:19px}
+    .guide-panel::before{right:19px;top:20px}
+    .panel-head{gap:9px;margin-bottom:14px}
+    .panel-head span{font-size:8.5px}
+    .panel-head h3{font-size:18px}
+    .steps{gap:10px}
+    .steps li{padding-left:34px;font-size:12.5px;line-height:1.72}
+    .steps li::before{width:23px;height:23px}
+    .tip{font-size:11.5px;padding:10px 12px}
+    .mac-grid{grid-template-columns:1fr;gap:20px}
+    .mac-block+.mac-block{padding-left:0;padding-top:19px;border-left:0;border-top:1px solid rgba(255,255,255,.07)}
+    .cmd{font-size:11px;padding:10px 11px}
+    .frames{margin-top:44px}
+    .frames-grid{grid-template-columns:1fr;gap:11px}
+    .frame{border-radius:16px}
+    footer.site-footer{margin:44px 0 26px}
+    .footer-base{flex-direction:column;align-items:flex-start;gap:7px;font-size:10px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="top">
-    <div class="brand">影库</div>
-    <div class="signature">Ryanphotograph</div>
+    <a class="brand" href="./" aria-label="影库首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 4.8v14.4a1 1 0 0 0 1.53.85l11.3-7.2a1 1 0 0 0 0-1.7L8.03 3.95A1 1 0 0 0 6.5 4.8Z"/></svg></span>
+      <span class="brand-name">影库</span>
+    </a>
+    <span class="signature" aria-label="Ryanphotograph 署名">Ryanphotograph</span>
   </header>
 
-  <div class="hero">
-    <div class="hero-mark">Ryanphotograph</div>
-    <div class="kicker">Windows PC · Android · macOS · iOS 多端下载</div>
-    <h1>影库 —— 把片源聚合到一块屏幕上</h1>
-    <p class="lead">多源并行检索、线路与选集、本机 HLS 播放、边下边放、离线下载。Windows PC、Android 手机版与 Mac 桌面版都已打包好，装好即可用，源可以自己加。</p>
-    <div class="cta">
-      <a class="btn pc-btn" href="https://pan.baidu.com/s/18zun3fPnyIBgR8qDveBYEg?pwd=yjpd" target="_blank" rel="noopener noreferrer"><svg class="win-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.5v7.9H3V4.5Zm8.5-1.15L21 2v9.4h-9.5V3.35ZM3 12.6h7.5v7.9L3 19.5v-6.9Zm8.5 0H21V22l-9.5-1.35V12.6Z"/></svg>下载 Windows PC 版 · 139 MB</a>
-      <a class="btn android-btn" id="android-hero-download" href="https://pan.baidu.com/s/1KoOHZd1NX7rtPMW0AgoyZg?pwd=4eru" target="_blank" rel="noopener noreferrer"><svg class="android-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8.1 6.5 5.8a.7.7 0 0 1 .25-.96.7.7 0 0 1 .96.25l1.33 2.32a8 8 0 0 1 5.92 0l1.33-2.32a.7.7 0 0 1 .96-.25.7.7 0 0 1 .25.96L16.2 8.1c.48.25.75.55.75.9H7.05c0-.35.27-.65.75-.9ZM9.2 7.15h.01m5.58 0h.01M6 9.4h12v8.1a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5V9.4Zm-2.5 0A1.25 1.25 0 0 1 4.75 10.65V16a1.25 1.25 0 0 1-2.5 0v-5.35A1.25 1.25 0 0 1 3.5 9.4Zm17 0a1.25 1.25 0 0 1 1.25 1.25V16a1.25 1.25 0 0 1-2.5 0v-5.35a1.25 1.25 0 0 1 1.25-1.25Z"/></svg>下载 Android APK · 45 MB</a>
-      <a class="btn" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip" download>下载 macOS 轻量版 · 183 KB</a>
-      <a class="btn ios-btn" id="ios-hero-webclip" href="ios/webclip.html">下载 iOS 版 · WebClip 描述文件</a>
-      <span class="cta-break" aria-hidden="true"></span>
-      <a class="btn ghost" href="#pc">PC 版安装</a>
-      <a class="btn ghost" href="#android">安卓版安装</a>
-      <a class="btn ghost" href="ios/install.html">iOS 安装说明</a>
-      <a class="btn ghost" href="#install">macOS 安装</a>
-      <a class="btn ghost" href="#full">macOS 完整版</a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Four screens · One library</p>
+      <h1 id="hero-title">一座影库，<span class="accent">四块屏幕。</span></h1>
+      <p class="hero-lead"><b>Windows、Android、macOS、iOS</b>，选你的屏幕入场。</p>
     </div>
-    <p class="meta">
-      <b>Windows PC 端</b> 1.1.0 · 便携完整包 139 MB · Windows 10 / 11 x64 · <a href="#pc">百度网盘下载</a> ·<br/>
-      <b>Android 端</b> 1.0.2 · arm64 APK 约 45 MB · Android 11 及以上 · <a href="#android">百度网盘下载</a> ·<br/>
-      <b>macOS 端</b> 1.0.2 · 轻量版 183 KB（自动拉运行时）/ 完整版 115 MB · macOS 12+ / Apple Silicon ·
-      <b>iOS 端</b> WebClip 描述文件（.mobileconfig）· 蓝色按钮直接下载安装；也支持 PWA 在线安装<br/>
-      PC 包 SHA-256 <code>f0b50970…99b4b7</code>（已含真实海报修复）· macOS 完整版 SHA-256 <code>b4faf773…708bb1</code>（见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>）
-    </p>
-  </div>
+    <div class="hero-mark" aria-hidden="true">Ryanphotograph</div>
+  </section>
 
-  <section id="pc">
-    <div class="pc-head">
-      <span class="platform-tag win">Windows PC</span>
-      <h2>Windows PC 桌面端（Windows 10 / 11 x64）</h2>
-    </div>
-    <div class="pc-card">
-      <div>
-        <p class="pc-lead"><b>这个入口是影库 PC 版，给 Windows 电脑用。</b> 它整体延续 Mac 桌面版的布局与气质：顶栏品牌与搜索、宽屏 Hero、整卡封面、右侧详情抽屉，以及左侧宽银幕视频 + 右侧常驻选集的播放器；同时保留 <b>Ryanphotograph</b> 水印、收藏、播放记录、换线续播与本地 HLS 播放。</p>
-        <div class="pc-tags" aria-label="PC 版功能"><span>Mac 风格宽屏 UI</span><span>Windows 10 / 11 x64</span><span>解压即用 · 无需安装运行时</span><span>多源搜索 + 换线续播</span></div>
-        <div class="cta">
-          <a class="btn pc-btn" id="pc-baidu-download" href="https://pan.baidu.com/s/18zun3fPnyIBgR8qDveBYEg?pwd=yjpd" target="_blank" rel="noopener noreferrer"><svg class="win-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.5v7.9H3V4.5Zm8.5-1.15L21 2v9.4h-9.5V3.35ZM3 12.6h7.5v7.9L3 19.5v-6.9Zm8.5 0H21V22l-9.5-1.35V12.6Z"/></svg>前往百度网盘提取 PC 安装包</a>
-          <button class="btn ghost copy-btn" id="copyPcCode" type="button" data-code="yjpd" aria-label="复制百度网盘提取码 yjpd">复制提取码 <code>yjpd</code></button>
+  <section class="downloads" aria-labelledby="hub-title">
+    <div class="hub-label"><span id="hub-title">All downloads · 全部入口</span><span>Select your screen</span></div>
+    <div class="platform-grid">
+
+      <article class="pass pc" id="pc" aria-labelledby="pc-title">
+        <div class="pass-top"><span class="pass-no">01</span><span class="pass-plat">Windows</span><span class="pass-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4.5 10.5 3.5v7.9H3V4.5Zm8.5-1.15L21 2v9.4h-9.5V3.35ZM3 12.6h7.5v7.9L3 19.5v-6.9Zm8.5 0H21V22l-9.5-1.35V12.6Z"/></svg></span></div>
+        <span class="pass-numeral" aria-hidden="true">01</span>
+        <div class="pass-body">
+          <h2 id="pc-title">Windows PC</h2>
+          <p class="pass-sub">1.1.0 · x64 · 139 MB</p>
+          <p class="pass-note">Windows 10 / 11 · 解压即用</p>
         </div>
-        <p class="meta">网盘文件：<code>影库-PC端-1.1.0-win-x64.zip</code>（含真实海报修复）· 约 139 MB · 提取码 <code>yjpd</code><br/>下载按钮直接打开百度网盘分享页；链接已带提取参数，若页面仍要求输入，填写 <code>yjpd</code> 即可。<br/>SHA-256 <code class="pc-hash">f0b509702a0feb23de3642d0aa4f472622125e952d3986abfc2ae96fc199b4b7</code></p>
-      </div>
-      <aside class="pc-steps" aria-label="Windows PC 安装步骤">
-        <h3>下载后怎么装？</h3>
-        <ol>
-          <li>点左侧绿色按钮打开 <b>百度网盘分享页</b>，下载文件 <code>影库-PC端-1.1.0-win-x64.zip</code>。</li>
-          <li>把压缩包<b>完整解压</b>到一个文件夹，保留里面的全部文件和子文件夹。</li>
-          <li>双击文件夹里的 <code>影库.exe</code> 启动播放器，Windows 10 / 11 x64 可直接运行。</li>
-          <li>首次出现 SmartScreen 时，点<b>更多信息 → 仍要运行</b>；之后可右键 <code>影库.exe</code> 发送到桌面快捷方式。</li>
-        </ol>
-        <p class="pc-note">请保持目录结构完整，请勿只单独移动 <code>影库.exe</code>。安装包未做商业代码签名，首次提示属于正常的未签名应用提醒。</p>
-      </aside>
-    </div>
-  </section>
-
-  <section id="android">
-    <div class="android-head">
-      <span class="platform-tag android">Android</span>
-      <h2>影库 Android 手机版（Android 11 及以上 · arm64）</h2>
-    </div>
-    <div class="android-card">
-      <div>
-        <p class="android-lead"><b>这个入口是影库的安卓 APK，给 Android 手机用。</b> 它采用重新设计的手机界面：底部导航、全屏详情与播放器、触控选集，保留 <b>Ryanphotograph</b> 水印；支持多源搜索、HLS / MP4 播放、边下边放、整条线路下载，以及同剧切线路时保留当前集与播放进度。</p>
-        <div class="android-tags" aria-label="Android 版特点"><span>Android 11+ · arm64-v8a</span><span>targetSdk 36 · 16KB 页兼容</span><span>手机专属 UI</span><span>换线续播 · 边下边放</span></div>
-        <div class="cta">
-          <a class="btn android-btn" id="android-baidu-download" href="https://pan.baidu.com/s/1KoOHZd1NX7rtPMW0AgoyZg?pwd=4eru" target="_blank" rel="noopener noreferrer"><svg class="android-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8.1 6.5 5.8a.7.7 0 0 1 .25-.96.7.7 0 0 1 .96.25l1.33 2.32a8 8 0 0 1 5.92 0l1.33-2.32a.7.7 0 0 1 .96-.25.7.7 0 0 1 .25.96L16.2 8.1c.48.25.75.55.75.9H7.05c0-.35.27-.65.75-.9ZM9.2 7.15h.01m5.58 0h.01M6 9.4h12v8.1a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5V9.4Zm-2.5 0A1.25 1.25 0 0 1 4.75 10.65V16a1.25 1.25 0 0 1-2.5 0v-5.35A1.25 1.25 0 0 1 3.5 9.4Zm17 0a1.25 1.25 0 0 1 1.25 1.25V16a1.25 1.25 0 0 1-2.5 0v-5.35a1.25 1.25 0 0 1 1.25-1.25Z"/></svg>前往百度网盘下载 Android APK</a>
-          <button class="btn ghost copy-btn" id="copyAndroidCode" type="button" data-code="4eru" aria-label="复制百度网盘提取码 4eru">复制提取码 <code>4eru</code></button>
+        <div class="pass-actions">
+          <a class="dl" id="pc-baidu-download" href="https://pan.baidu.com/s/18zun3fPnyIBgR8qDveBYEg?pwd=yjpd" target="_blank" rel="noopener noreferrer">百度网盘下载 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0 5-5m-5 5-5-5"/></svg></a>
+          <button class="copy-btn" id="copyPcCode" type="button" data-code="yjpd" aria-label="复制百度网盘提取码 yjpd"><span>提取码</span><code>yjpd</code><span class="copy-action">复制</span></button>
         </div>
-        <p class="meta">网盘文件：<code>影库-1.0.2-Android-arm64.apk</code> · 约 45 MB · 提取码 <code>4eru</code><br/>下载按钮直接打开只含安卓 APK 的百度网盘分享页；链接已带提取参数，若页面仍要求输入，填写 <code>4eru</code> 即可。<br/>SHA-256 <code class="android-hash">dcd3c363009e26f660d26038fe80c56bd75cf970202e15636b017bdc8603fdea</code></p>
-      </div>
-      <aside class="android-steps" aria-label="Android APK 安装步骤">
-        <h3>安卓手机怎么装？</h3>
-        <ol>
-          <li>点左侧绿色按钮打开 <b>百度网盘 APK 分享页</b>，下载文件 <code>影库-1.0.2-Android-arm64.apk</code>（若要求提取码，填 <code>4eru</code>）。</li>
-          <li>下载完成后，在通知栏或「文件管理 → 下载」点开 APK；首次安装需允许「安装未知来源应用」。</li>
-          <li>若系统提示「未识别应用」或 Play Protect 提醒，可选择<b>仍要安装</b>；安装包是本地自签名，仅支持 arm64-v8a 手机。</li>
-          <li>打开影库，顶栏显示「直连可用」即可搜索；片源连不上时点「一键诊断并修复」。下载的视频会导出到手机公共目录 <code>Download/影库</code>。</li>
-        </ol>
-        <p class="android-note">系统要求：Android 11 及以上、arm64-v8a（目前绝大多数安卓手机）。32 位或 x86 设备不适用。安装包内置运行环境，无需电脑或额外安装 Node。</p>
-      </aside>
-    </div>
-  </section>
+      </article>
 
-  <section id="ios">
-    <div class="ios-head">
-      <span class="platform-tag ios">iOS</span>
-      <h2>iOS 轻量版（iPhone / iPad）</h2>
-    </div>
-    <div class="ios-card">
-      <div>
-        <p class="ios-lead"><b>这个下载按钮下载的是 iOS 端的 WebClip 描述文件（.mobileconfig），给 iPhone / iPad 用，不是 zip，也不是 macOS 安装包。</b> 在 iPhone 的 Safari 里点蓝色「下载 iOS 版 · WebClip 描述文件」，弹出下载配置描述文件的提示后点<b>允许</b>，再打开 <b>设置 → 已下载描述文件 → 影库 WebClip → 安装</b>。安装完成后主屏幕出现全屏“影库”图标。</p>
-        <div class="cta">
-          <a class="btn ios-btn" id="ios-card-webclip" href="ios/webclip.html">下载 iOS 版 · WebClip 描述文件</a>
-          <a class="btn ghost" href="ios/install.html">在线安装页 / PWA 添加到主屏幕</a>
-          <a class="btn ghost" href="#ios-install">看 iOS 安装步骤</a>
+      <article class="pass android" id="android" aria-labelledby="android-title">
+        <div class="pass-top"><span class="pass-no">02</span><span class="pass-plat">Android</span><span class="pass-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.8 8.1 6.5 5.8a.7.7 0 0 1 .25-.96.7.7 0 0 1 .96.25l1.33 2.32a8 8 0 0 1 5.92 0l1.33-2.32a.7.7 0 0 1 .96-.25.7.7 0 0 1 .25.96L16.2 8.1c.48.25.75.55.75.9H7.05c0-.35.27-.65.75-.9ZM9.2 7.15h.01m5.58 0h.01M6 9.4h12v8.1a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5V9.4Zm-2.5 0A1.25 1.25 0 0 1 4.75 10.65V16a1.25 1.25 0 0 1-2.5 0v-5.35A1.25 1.25 0 0 1 3.5 9.4Zm17 0a1.25 1.25 0 0 1 1.25 1.25V16a1.25 1.25 0 0 1-2.5 0v-5.35a1.25 1.25 0 0 1 1.25-1.25Z"/></svg></span></div>
+        <span class="pass-numeral" aria-hidden="true">02</span>
+        <div class="pass-body">
+          <h2 id="android-title">Android</h2>
+          <p class="pass-sub">1.0.2 · arm64 · 45 MB</p>
+          <p class="pass-note">Android 11+ · APK 安装</p>
         </div>
-        <p class="meta">描述文件：<code>yingku.mobileconfig</code>（约 48 KB）· 目标网址：<code>https://ryangallager0323-jpg.github.io/yingku/ios/</code> · 自建描述文件未做企业签名，iOS 显示“未验证”属正常现象。需要源码自行部署时再下载 <a href="downloads/yingku-light-1.1.0.zip" download>部署包 zip · 496 KB</a>。Mac 用户请使用 <b>macOS 轻量版 / 完整版</b>。</p>
+        <div class="pass-actions">
+          <a class="dl" id="android-baidu-download" href="https://pan.baidu.com/s/1KoOHZd1NX7rtPMW0AgoyZg?pwd=4eru" target="_blank" rel="noopener noreferrer">百度网盘下载 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0 5-5m-5 5-5-5"/></svg></a>
+          <button class="copy-btn" id="copyAndroidCode" type="button" data-code="4eru" aria-label="复制百度网盘提取码 4eru"><span>提取码</span><code>4eru</code><span class="copy-action">复制</span></button>
+        </div>
+      </article>
+
+      <article class="pass mac" id="mac" aria-labelledby="mac-title">
+        <div class="pass-top"><span class="pass-no">03</span><span class="pass-plat">macOS</span><span class="pass-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="2.2"/><path d="M8.5 19.5h7M12 15.5v4"/></svg></span></div>
+        <span class="pass-numeral" aria-hidden="true">03</span>
+        <div class="pass-body">
+          <h2 id="mac-title">macOS</h2>
+          <p class="pass-sub">1.0.2 · Apple Silicon</p>
+          <p class="pass-note">轻量版 183 KB · 完整版 115 MB</p>
+        </div>
+        <div class="pass-actions">
+          <a class="dl" id="mac-lite-download" href="https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip" download>轻量版下载 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0 5-5m-5 5-5-5"/></svg></a>
+          <a class="link-btn" id="mac-full-link" href="#full">完整版 · 115 MB</a>
+        </div>
+      </article>
+
+      <article class="pass ios" id="ios" aria-labelledby="ios-title">
+        <div class="pass-top"><span class="pass-no">04</span><span class="pass-plat">iOS</span><span class="pass-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.8"/><path d="M10 18.3h4"/></svg></span></div>
+        <span class="pass-numeral" aria-hidden="true">04</span>
+        <div class="pass-body">
+          <h2 id="ios-title">iOS</h2>
+          <p class="pass-sub">1.1.0 · WebClip / PWA</p>
+          <p class="pass-note">iPhone / iPad · 全屏体验</p>
+        </div>
+        <div class="pass-actions">
+          <a class="dl" id="ios-card-webclip" href="ios/webclip.html">下载 WebClip 描述文件 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0 5-5m-5 5-5-5"/></svg></a>
+          <a class="link-btn" id="ios-pwa-link" href="ios/install.html">PWA 安装说明</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="section-intro">
+      <div><p class="section-kicker">02 / Quick start</p><h2 id="guide-title">入场指南</h2></div>
+      <p>下载之后，几步开场。</p>
+    </div>
+    <div class="guide-shell">
+      <div class="guide-tabs" role="tablist" aria-label="选择平台查看安装步骤">
+        <button class="guide-tab" role="tab" id="tab-pc" aria-controls="pc-guide" aria-selected="true" data-guide="pc" style="--tab-tint:#6ee7d2"><i></i>Windows<span>01</span></button>
+        <button class="guide-tab" role="tab" id="tab-android" aria-controls="android-guide" aria-selected="false" tabindex="-1" data-guide="android" style="--tab-tint:#8fe3ae"><i></i>Android<span>02</span></button>
+        <button class="guide-tab" role="tab" id="tab-mac" aria-controls="install" aria-selected="false" tabindex="-1" data-guide="mac" style="--tab-tint:#ff9f78"><i></i>macOS<span>03</span></button>
+        <button class="guide-tab" role="tab" id="tab-ios" aria-controls="ios-install" aria-selected="false" tabindex="-1" data-guide="ios" style="--tab-tint:#9bbdff"><i></i>iOS<span>04</span></button>
       </div>
-      <div class="platform-compare" aria-label="平台下载区分">
-        <div><span class="platform-tag android">Android</span><b>Android 手机端</b><small>1.0.2 · arm64 APK 约 45 MB · Android 11 及以上</small></div>
-        <div><span class="platform-tag mac">macOS</span><b>Mac 桌面端</b><small>macOS 轻量版 183 KB / 完整版 115 MB</small></div>
-        <div><span class="platform-tag ios">iOS</span><b>iPhone / iPad 端</b><small>WebClip 描述文件 · PWA 在线安装</small></div>
-      </div>
-    </div>
-  </section>
+      <div class="guide-panels">
+        <article class="guide-panel" id="pc-guide" role="tabpanel" aria-labelledby="tab-pc" data-panel="pc" style="--tint:#6ee7d2">
+          <div class="panel-head"><span>WINDOWS · 01</span><h3>解压即用</h3></div>
+          <ol class="steps">
+            <li>从上方卡片进入百度网盘，下载 <b>影库-PC端-1.1.0-win-x64.zip</b>。</li>
+            <li>完整解压后，双击文件夹里的 <code>影库.exe</code>。</li>
+            <li>首次 SmartScreen 提示时，选择 <b>更多信息 → 仍要运行</b>。</li>
+          </ol>
+          <p class="tip">保持整个文件夹完整，请勿只单独移动 EXE。支持 Windows 10 / 11 x64。</p>
+          <details class="hash-details"><summary>校验信息</summary><p>SHA-256 <code>f0b509702a0feb23de3642d0aa4f472622125e952d3986abfc2ae96fc199b4b7</code></p><p>版本 1.1.0 · 139 MB · 已包含真实电视剧海报修复。</p></details>
+        </article>
 
-  <section id="changelog">
-    <h2>macOS 1.0.2 更新了什么</h2>
-    <div class="grid">
-      <div class="feat"><b>时间轴 = 整集片长</b><span>边下边放不再只显示缓存到的那几分钟，时间轴就是全片（如 55:31），可以拖到任意位置。</span></div>
-      <div class="feat"><b>任意跳转</b><span>拖到没缓存的位置会「现场取那一片」，只等你落点那一段，中间的不重复下载。</span></div>
-      <div class="feat"><b>退出清缓存</b><span>⌘Q 退出 App 时自动清空 边下边放 的本地分片，不再占硬盘。</span></div>
-      <div class="feat"><b>音画同步调优</b><span>收紧缓冲空洞容忍、按窗口尺寸选档、丢帧自动降档；后台还会记诊断日志便于排查。</span></div>
-    </div>
-  </section>
+        <article class="guide-panel" id="android-guide" role="tabpanel" aria-labelledby="tab-android" data-panel="android" hidden style="--tint:#8fe3ae">
+          <div class="panel-head"><span>ANDROID · 02</span><h3>APK 安装</h3></div>
+          <ol class="steps">
+            <li>从上方卡片打开百度网盘，下载 <b>影库-1.0.2-Android-arm64.apk</b>。</li>
+            <li>在通知栏或「文件管理 → 下载」中打开 APK，首次安装需允许安装未知来源应用。</li>
+            <li>若 Play Protect 提示未识别应用，可选择 <b>仍要安装</b>。</li>
+          </ol>
+          <p class="tip">仅支持 Android 11 及以上、arm64-v8a 设备。安装包内置运行环境，下载的视频保存到 <code>Download/影库</code>。</p>
+          <details class="hash-details"><summary>校验信息</summary><p>SHA-256 <code>dcd3c363009e26f660d26038fe80c56bd75cf970202e15636b017bdc8603fdea</code></p><p>版本 1.0.2 · 45 MB · arm64-v8a。</p></details>
+        </article>
 
-  <section id="shots">
-    <h2>界面</h2>
-    <div class="shots">
-      <figure class="shot"><img src="assets/player.webp" alt="播放器：左侧画面，右侧常驻选集" />
-        <figcaption>播放器：画面在左，选集常驻右侧；底部独立状态条显示缓存进度</figcaption></figure>
-      <figure class="shot"><img src="assets/caching.webp" alt="边下边放：底部状态条显示缓存进度" />
-        <figcaption>边下边放：先下到本地再播，进度在底部状态条上实时更新</figcaption></figure>
-      <figure class="shot"><img src="assets/detail.webp" alt="详情页：线路、选集、边下边放" />
-        <figcaption>详情页：多线路 + 选集，每条线路标注实测带宽，可一键「边下边放」</figcaption></figure>
-    </div>
-  </section>
-
-  <section>
-    <h2>能做什么</h2>
-    <div class="grid">
-      <div class="feat"><b>多源并行检索</b><span>所有启用的采集接口同时打，结果流式出现，按画质与来源排序。</span></div>
-      <div class="feat"><b>本机原生播放</b><span>HLS.js + 原生解码，支持选集、上下集、画质切换、锁定 1080P/4K。</span></div>
-      <div class="feat"><b>边下边放</b><span>先把这一集下到本地再播，网络再慢也不卡；进度常驻底部状态条。</span></div>
-      <div class="feat"><b>加密流解密</b><span>AES-128 加密分片自动解密；HTML 播放页会自动扒出真实 m3u8。</span></div>
-      <div class="feat"><b>离线下载</b><span>整条线路一键下载，m3u8 自动抓分段，加密流解密后落盘。</span></div>
-      <div class="feat"><b>源自管 + 自愈</b><span>一键探测代理与全部源，死源自动禁用，可导入自己的 TVBox 源。</span></div>
-    </div>
-  </section>
-
-  <section id="install">
-    <h2>macOS 安装</h2>
-    <h3 style="font-size:15px;margin:0 0 8px">推荐：macOS 轻量版（183 KB，10 秒装好）</h3>
-    <ol class="steps">
-      <li>点「下载 macOS 轻量版」，解压得到 <code>yingku-1.0.2-lite/</code>。</li>
-      <li>双击 <code>install.command</code>（若被拦：右键 → 打开）。也可以在终端里跑：</li>
-    </ol>
-    <code class="cmd">cd ~/Downloads/yingku-1.0.2-lite &amp;&amp; bash install.sh</code>
-
-    <p class="meta" style="margin-top:18px">更省事：一行命令直接装（不用手动下载解压）</p>
-    <code class="cmd">curl -fL https://github.com/ryangallager0323-jpg/yingku/releases/download/v1.0.2/yingku-1.0.2-lite.zip -o /tmp/yingku.zip \<br/>&nbsp;&nbsp;&amp;&amp; rm -rf /tmp/yingku &amp;&amp; unzip -q /tmp/yingku.zip -d /tmp/yingku \<br/>&nbsp;&nbsp;&amp;&amp; bash /tmp/yingku/install.sh</code>
-    <ol class="steps" start="3">
-      <li>脚本会从 <b>cdn.npmmirror.com</b> 拉 Electron 运行时（约 122MB，实测 16–20MB/s，几秒钟），拼装并安装到 <code>/Applications/影库.app</code>，然后自动启动。</li>
-    </ol>
-    <h3 style="font-size:15px;margin:22px 0 8px">或者：macOS 完整版（120 MB，不走脚本）</h3>
-    <ol class="steps">
-      <li>点「完整版 120 MB」下载 zip → 解压 → 把「影库.app」拖进 <code>/Applications</code>。</li>
-      <li>第一次打开：右键 → 打开（ad-hoc 签名，未公证）。</li>
-    </ol>
-    <p class="meta">⚠️ 实测本机直连 GitHub 下载约 <b>34 KB/s</b>（完整版要 1 小时），所以国内建议用轻量版：运行时走国内镜像，只要几秒。</p>
-    <p class="meta">如果提示「已损坏」或「无法验证开发者」，执行一次：</p>
-    <code class="cmd">xattr -dr com.apple.quarantine /Applications/影库.app</code>
-    <p class="meta">系统要求：macOS 12 及以上、Apple Silicon（arm64）。Intel Mac 需自行重新打包。iPhone / iPad 请使用下方的 <a href="#ios-install">iOS 轻量版安装步骤</a>，不要下载 macOS 安装包。</p>
-  </section>
-
-  <section id="ios-install">
-    <div class="ios-head">
-      <span class="platform-tag ios">iOS</span>
-      <h2>iOS 轻量版安装（iPhone / iPad）</h2>
-    </div>
-    <div class="ios-install">
-      <ol class="steps">
-        <li>用 iPhone 的 <b>Safari</b> 打开本页，点蓝色按钮 <b>「下载 iOS 版 · WebClip 描述文件」</b>（也可以直接打开 <code>https://ryangallager0323-jpg.github.io/yingku/ios/webclip.html</code>）。</li>
-        <li>Safari 弹出“此网站正尝试下载一个配置描述文件”时，点 <b>允许</b>。</li>
-        <li>打开 iPhone <b>设置 → 已下载描述文件 → 影库 WebClip → 安装</b>，输入锁屏密码确认。主屏幕会出现全屏“影库”图标。自建描述文件未做企业签名，提示“未验证”属正常现象。</li>
-        <li>也可以选 <b>PWA 安装</b>：打开 <a href="ios/install.html">iOS 安装页</a> → Safari“分享” → <b>“添加到主屏幕”</b>，无需安装描述文件。</li>
-        <li>页面里的 <code>yingku-light-1.1.0.zip</code>（496 KB）只是自行部署/改源码用的完整包，普通 iPhone 安装不需要下载 zip。</li>
-      </ol>
-      <p class="meta">iOS 在线版托管在 GitHub Pages，目录 JSON 走公共只读中转，视频仍由手机直连源站 CDN。安装页、WebClip 描述文件和全部静态资源均已部署到上述 HTTPS 地址。</p>
-    </div>
-  </section>
-
-  <section id="full">
-    <h2>macOS 完整版（不想跑安装脚本 / 想存一份离线包）</h2>
-    <p class="meta" style="margin-top:0">
-      完整版就是「应用 + Electron 运行时」打好包，解压后直接拖进 <code>/Applications</code> 就能用，不需要联网。
-      它 115MB，GitHub 直连只有 <b>34 KB/s</b>（要 1 小时）；走国内 CDN 实测 <b>1.9 MB/s</b>，快约 50 倍。
-    </p>
-    <code class="cmd">bash &lt;(curl -fsSL https://ryangallager0323-jpg.github.io/yingku/get-full.sh)</code>
-    <p class="meta">这条命令做四件事：从 <code>testingcf.jsdelivr.net</code>（jsDelivr 的 Cloudflare 节点）顺次拉 7 个分片 → 合并 → 校验 SHA-256 → 解压安装到 <code>/Applications/影库.app</code> 并启动。脚本明文可先看：<a href="get-full.sh">get-full.sh</a></p>
-
-    <details><summary>不想跑脚本？手动下 7 个分片自己合并</summary>
-      <p>依次下载（每片 19MB，最后一片 6MB，支持续传）：</p>
-      <code class="cmd">https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-aa
+        <article class="guide-panel" id="install" role="tabpanel" aria-labelledby="tab-mac" data-panel="mac" hidden style="--tint:#ff9f78">
+          <span id="full" aria-hidden="true"></span>
+          <div class="panel-head"><span>macOS · 03</span><h3>两种安装方式</h3></div>
+          <div class="mac-grid">
+            <section class="mac-block">
+              <h4>轻量版 <small>183 KB · 推荐</small></h4>
+              <p>下载后解压，双击 <code>install.command</code>；也可以在终端运行：</p>
+              <code class="cmd">cd ~/Downloads/yingku-1.0.2-lite &amp;&amp; bash install.sh</code>
+              <p>运行时从国内镜像拉取，约 10 秒自动安装到「应用程序」。</p>
+            </section>
+            <section class="mac-block">
+              <h4>完整版 <small>约 115 MB · 离线包</small></h4>
+              <p>应用与运行时一体，解压即用。也可以用一条命令拉取、校验并安装：</p>
+              <code class="cmd">bash &lt;(curl -fsSL https://ryangallager0323-jpg.github.io/yingku/get-full.sh)</code>
+              <p><a class="text-link" href="get-full.sh">查看安装脚本</a> · Cloudflare 节点分片下载，自动校验 SHA-256。</p>
+              <details class="manual"><summary>手动下载 7 个分片</summary>
+                <code class="cmd">https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-aa
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-ab
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-ac
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-ad
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-ae
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-af
 https://testingcf.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files/yingku-part-ag</code>
-      <p>然后合并并校验（在下载目录里执行）：</p>
-      <code class="cmd">cat yingku-part-a* &gt; yingku.zip
-shasum -a 256 yingku.zip   # 应为 b4faf7731a0aa5a829d89047e808307fa81c5b428557ecdfc68ee4914f708bb1
+                <code class="cmd">cat yingku-part-a* &gt; yingku.zip
+shasum -a 256 yingku.zip   # b4faf7731a0aa5a829d89047e808307fa81c5b428557ecdfc68ee4914f708bb1
 unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
-    </details>
+              </details>
+            </section>
+          </div>
+          <p class="tip">macOS 12 及以上 · Apple Silicon。首次打开若被拦，右键「打开」；提示已损坏可运行 <code>xattr -dr com.apple.quarantine /Applications/影库.app</code>。</p>
+        </article>
 
-    <p class="meta">备用线路（cdn.jsdelivr.net / fastly 节点在国内可能很慢，实测最快是 testingcf&gt;gcore）：<br/>
-      <code>https://gcore.jsdelivr.net/gh/ryangallager0323-jpg/yingku@84a962dc86e6/files</code> —— 把命令里的 testingcf 换成 gcore 即可。</p>
+        <article class="guide-panel" id="ios-install" role="tabpanel" aria-labelledby="tab-ios" data-panel="ios" hidden style="--tint:#9bbdff">
+          <div class="panel-head"><span>iOS · 04</span><h3>WebClip / PWA</h3></div>
+          <ol class="steps">
+            <li>用 iPhone / iPad 的 <b>Safari</b> 点击上方「下载 WebClip 描述文件」，弹窗选择<b>允许</b>。</li>
+            <li>打开 <b>设置 → 已下载描述文件 → 影库 WebClip → 安装</b>，输入锁屏密码确认。</li>
+            <li>主屏幕会出现全屏「影库」图标。也可以按上方 PWA 安装说明，通过 Safari「分享 → 添加到主屏幕」。</li>
+          </ol>
+          <p class="tip">描述文件约 48 KB，指向本站 iOS 在线版。自建描述文件未做企业签名，提示「未验证」属正常现象。</p>
+          <details class="hash-details"><summary>开发者资源</summary><p>自行部署或修改源码：<a class="text-link" href="downloads/yingku-light-1.1.0.zip" download>部署包 zip · 496 KB</a>。普通 iPhone 安装无需此压缩包。</p></details>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>常见问题</h2>
-    <details><summary>Windows PC 版在哪里下载？</summary>
-      <p>点页面顶部或 <a href="#pc">Windows PC 专区</a>的绿色「百度网盘」按钮，打开 <a href="https://pan.baidu.com/s/18zun3fPnyIBgR8qDveBYEg?pwd=yjpd" target="_blank" rel="noopener noreferrer">百度网盘分享页</a>，提取码 <code>yjpd</code>。下载 <code>影库-PC端-1.1.0-win-x64.zip</code> 后完整解压，双击文件夹内的 <code>影库.exe</code> 即可使用（Windows 10 / 11 x64）。也可在 PC 专区一键复制提取码。</p></details>
-    <details><summary>Android 安卓版 APK 在哪里下载？</summary>
-      <p>点页面顶部或 <a href="#android">Android 专区</a>的绿色「百度网盘」按钮，打开 <a href="https://pan.baidu.com/s/1KoOHZd1NX7rtPMW0AgoyZg?pwd=4eru" target="_blank" rel="noopener noreferrer">APK 百度网盘分享页</a>，提取码 <code>4eru</code>。下载 <code>影库-1.0.2-Android-arm64.apk</code>（约 45 MB），在 Android 11 及以上的 arm64 手机上安装；32 位或 x86 手机不适用。该链接只含安卓 APK，不是 Windows 或 macOS 安装包。</p></details>
-    <details><summary>打开后一直搜不到片？</summary>
-      <p>点顶栏「源管理」→「一键修复」，它会探测本机代理并筛一遍采集源，只留下能通的。内置的墙外源需要代理（如 127.0.0.1:7890）才能访问。</p></details>
-    <details><summary>播放会卡？</summary>
-      <p>是片源 CDN 的带宽问题。详情页每条线路会显示实测带宽（如 <code>1080P · 182KB/s</code>），低于 400KB/s 放 1080P 就会缓冲：换线路、开代理，或者直接用「边下边放」。</p></details>
-    <details><summary>边下边放的文件会占空间吗？</summary>
-      <p>默认看完 / 关播就自动删；「下载」面板里能看到占用并「清空缓存」，也可以在设置里关掉自动删除。路径是 <code>~/Library/Application Support/影库/streams</code>。</p></details>
-    <details><summary>下载特别慢？</summary>
-      <p>GitHub 直连在国内很慢（实测 34KB/s）。Mac 用「macOS 轻量版」：包只有 183KB，运行时从 <code>cdn.npmmirror.com</code> 拉，实测 16–20MB/s，10 秒左右装完。iPhone / iPad 请认准蓝色按钮「下载 iOS 版 · WebClip 描述文件」。</p></details>
-    <details><summary>iOS 轻量版和 macOS 版有什么区别？</summary>
-      <p>macOS 版是 Electron 桌面应用（轻量版 183 KB 自动拉运行时，完整版 115 MB）。<b>iOS 版是给 iPhone / iPad 的 WebClip / PWA 全屏网页应用</b>，在线地址为 <code>https://ryangallager0323-jpg.github.io/yingku/ios/</code>。蓝色「下载 iOS 版 · WebClip 描述文件」按钮会下载 <code>yingku.mobileconfig</code>，在 iPhone Safari 里允许下载后到“设置 → 已下载描述文件”安装即可；也可以打开 <a href="ios/install.html">iOS 安装页</a> 用 PWA 添加到主屏幕。zip 包仅用于自行部署。</p></details>
-    <details><summary>能加自己的源吗？</summary>
-      <p>可以。「源管理 → 导入新源」，一行一个 MacCMS 采集接口根地址，例如 <code>https://your-host.com/api.php/provide/vod</code>。</p></details>
-    <details><summary>这个网站/应用里有没有版权内容？</summary>
-      <p>应用本身不托管任何视频，只是一个播放器前端 + 多源检索工具；片源全部来自你自己启用或导入的第三方采集接口。</p></details>
+  <section class="frames" id="shots" aria-labelledby="frames-title">
+    <div class="section-intro">
+      <div><p class="section-kicker">03 / The screens</p><h2 id="frames-title">界面一瞥</h2></div>
+      <p>从发现到播放，一块屏幕全部就位。</p>
+    </div>
+    <div class="frames-grid">
+      <figure class="frame"><img src="assets/player.webp" alt="宽屏播放器：左侧画面，右侧常驻选集" loading="lazy" decoding="async" /><figcaption><span>01</span>宽屏播放器</figcaption></figure>
+      <figure class="frame"><img src="assets/caching.webp" alt="边下边放：底部状态条显示缓存进度" loading="lazy" decoding="async" /><figcaption><span>02</span>边下边放</figcaption></figure>
+      <figure class="frame"><img src="assets/detail.webp" alt="详情页：线路、选集、边下边放" loading="lazy" decoding="async" /><figcaption><span>03</span>线路与选集</figcaption></figure>
+    </div>
   </section>
 
-  <div class="divider"><span>Ryanphotograph</span></div>
-  <footer>
-    影库 · Windows PC 1.1.0 / Android 1.0.2 / macOS 1.0.2 / iOS 轻量版 1.1.0 · 本地影视聚合播放器 · 不存储、不分发任何视频内容<br/>
-    © <span id="year"></span> Ryanphotograph
+  <footer class="site-footer">
+    <div class="watermark-line"><span>Ryanphotograph</span></div>
+    <div class="footer-base">
+      <p>影库 · Windows 1.1.0 / Android 1.0.2 / macOS 1.0.2 / iOS 1.1.0</p>
+      <p>仅提供播放器与目录聚合，不托管视频 · <a href="SHA256SUMS.txt">校验文件</a> · © <span id="year"></span> Ryanphotograph</p>
+    </div>
   </footer>
 </div>
+
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 (function () {
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.copy-btn[data-code]'));
-  if (!buttons.length) return;
   function fallbackCopy(code) {
     var area = document.createElement('textarea');
     area.value = code;
@@ -402,12 +456,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
     function showCopied(copied, code) {
       clearTimeout(timer);
       button.classList.toggle('is-copied', copied);
-      button.innerHTML = copied ? '已复制提取码 <code>' + code + '</code>' : '提取码 <code>' + code + '</code>（请手动复制）';
+      button.innerHTML = copied ? '<span>已复制</span><code>' + code + '</code>' : '<span>提取码</span><code>' + code + '</code><span class="copy-action">手动复制</span>';
       button.setAttribute('aria-label', copied ? '已复制提取码 ' + code : '提取码 ' + code + '，请手动复制');
       timer = setTimeout(function () {
         button.classList.remove('is-copied');
         button.innerHTML = original;
-        button.setAttribute('aria-label', '复制百度网盘提取码 ' + button.getAttribute('data-code'));
+        button.setAttribute('aria-label', '复制百度网盘提取码 ' + code);
       }, 2200);
     }
     button.addEventListener('click', function () {
@@ -419,6 +473,53 @@ document.getElementById('year').textContent = new Date().getFullYear();
       }
     });
   });
+})();
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.guide-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.guide-panel'));
+  if (!tabs.length) return;
+  function activate(name, focus) {
+    var target = tabs.filter(function (tab) { return tab.getAttribute('data-guide') === name; })[0];
+    if (!target) return false;
+    tabs.forEach(function (tab) {
+      var on = tab === target;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (panel) { panel.hidden = panel.getAttribute('data-panel') !== name; });
+    if (focus) target.focus();
+    return true;
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { activate(tab.getAttribute('data-guide')); });
+    tab.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      var step = (event.key === 'ArrowDown' || event.key === 'ArrowRight') ? 1 : -1;
+      var next = tabs[(index + step + tabs.length) % tabs.length];
+      activate(next.getAttribute('data-guide'), true);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('a[href="#full"]')).forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      activate('mac');
+      if (history.replaceState) history.replaceState(null, '', '#full'); else location.hash = 'full';
+      requestAnimationFrame(function () {
+        var anchor = document.getElementById('full');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  });
+  function syncHash() {
+    var hash = location.hash.slice(1);
+    if (hash === 'install' || hash === 'full') activate('mac');
+    else if (hash === 'ios-install') activate('ios');
+    else if (hash === 'android' || hash === 'android-guide') activate('android');
+    else if (hash === 'pc-guide') activate('pc');
+  }
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
 })();
 </script>
 </body>
