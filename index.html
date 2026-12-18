@@ -246,6 +246,67 @@
     footer.site-footer{margin:44px 0 26px}
     .footer-base{flex-direction:column;align-items:flex-start;gap:7px;font-size:10px}
   }
+  /* 打赏创作者入口：顶栏、页脚与独立支持区块 */
+  .top-actions{display:flex;align-items:center;gap:16px;min-width:0}
+  .donate-entry{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 13px;border:1px solid rgba(255,183,136,.36);border-radius:999px;background:linear-gradient(135deg,rgba(255,138,94,.16),rgba(255,255,255,.035));color:#ffd3b0;text-decoration:none;font-size:11.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;transition:background .22s,border-color .22s,color .22s,transform .22s}
+  .donate-entry svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#ffb18c}
+  .donate-entry:hover{border-color:rgba(255,201,160,.72);background:rgba(255,138,94,.2);color:#fff3e5;transform:translateY(-1px)}
+  .donate-entry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .support{margin-top:58px}
+  .support-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:46px;align-items:center;padding:42px 44px;border:1px solid var(--line);border-radius:26px;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.022) 48%,rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 28px 60px rgba(0,0,0,.22);scroll-margin-top:22px}
+  .support-card::before{content:"";position:absolute;z-index:-1;right:-120px;top:-190px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,76,.19),rgba(255,124,76,0) 68%);pointer-events:none}
+  .support-card::after{content:"";position:absolute;z-index:-1;left:-180px;bottom:-290px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(255,195,143,.11),rgba(255,195,143,0) 68%);pointer-events:none}
+  .support-copy{position:relative;z-index:1;min-width:0}
+  .support-kicker{margin:0 0 12px;color:var(--accent);font:700 9.5px/1.2 var(--mono);letter-spacing:.19em;text-transform:uppercase}
+  .support-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(255,198,153,.25);border-radius:999px;background:rgba(255,255,255,.045);color:#ffd2ae;font-size:10.5px;font-weight:600;letter-spacing:.04em}
+  .support-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .support-card h2{margin:16px 0 14px;font-size:clamp(32px,3.6vw,48px);line-height:1.12;letter-spacing:-.04em;font-weight:750;color:#fbf5ed}
+  .support-card h2 .accent{background:linear-gradient(102deg,#ffe0be 0%,#ffa774 46%,#ff7148 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .support-lead{max-width:680px;margin:0;color:#b2afaa;font-size:13.5px;line-height:1.85}
+  .support-creator{margin-top:18px;padding:12px 16px;border-left:2px solid var(--accent);border-radius:0 12px 12px 0;background:rgba(255,255,255,.035)}
+  .support-creator span{display:block;margin-bottom:5px;color:#ffb18f;font:700 8.5px/1.2 var(--mono);letter-spacing:.16em}
+  .support-creator p{margin:0;color:#e9dfd4;font-size:13px;line-height:1.65}
+  .support-creator strong{color:#fff5e7;font-weight:650}
+  .support-points{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+  .support-points li{display:flex;align-items:flex-start;gap:11px}
+  .support-points li>span{flex:none;width:25px;height:25px;display:grid;place-items:center;margin-top:1px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035);color:#ffb18f;font:9px/1 var(--mono)}
+  .support-points strong{display:block;color:#f1ebe2;font-size:12.5px;font-weight:650;line-height:1.5}
+  .support-points p{margin:2px 0 0;color:#8f9199;font-size:11.5px;line-height:1.7}
+  .support-note{margin:19px 0 0;padding-top:13px;border-top:1px solid rgba(255,255,255,.075);color:rgba(245,240,232,.38);font-size:10.5px;line-height:1.65}
+  .support-pass{position:relative;z-index:1;margin:0;padding:13px 13px 16px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:linear-gradient(160deg,rgba(255,247,234,.98),rgba(236,222,201,.94));color:#251d18;box-shadow:0 24px 45px -24px rgba(0,0,0,.65)}
+  .support-pass-head{display:flex;justify-content:space-between;align-items:center;margin:1px 3px 10px;color:#7e5d49;font:700 8.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .support-qr{overflow:hidden;border-radius:13px;background:#fff;box-shadow:0 0 0 1px rgba(50,34,23,.08)}
+  .support-qr img{display:block;width:100%;height:auto}
+  .support-pass figcaption{margin-top:11px;text-align:center;color:#655448;font-size:11px;line-height:1.6}
+  .support-pass figcaption strong{display:block;margin-top:2px;color:#2e221b;font-size:11.5px;font-weight:750;letter-spacing:.04em}
+  .footer-base a.footer-donate{color:#ffd0a9;border-bottom-color:rgba(255,190,144,.42)}
+  .footer-base a.footer-donate:hover{color:#fff5e7;border-bottom-color:var(--accent)}
+  @media (max-width:1040px){
+    .support-card{grid-template-columns:1fr;gap:28px;padding:32px 30px}
+    .support-pass{width:100%;max-width:286px;justify-self:center}
+  }
+  @media (max-width:560px){
+    header.top{gap:8px}
+    .top-actions{gap:8px}
+    .signature{gap:0;font-size:7.5px;letter-spacing:.08em}
+    .signature::before{display:none}
+    .donate-entry{min-height:30px;padding:0 9px;gap:5px;font-size:10.5px}
+    .donate-entry svg{width:12px;height:12px}
+    .support{margin-top:44px}
+    .support-card{gap:24px;padding:24px 18px;border-radius:22px}
+    .support-kicker{font-size:8.5px}
+    .support-badge{font-size:9.5px;padding:5px 10px}
+    .support-card h2{margin:13px 0 12px;font-size:30px}
+    .support-lead{font-size:12.5px;line-height:1.8}
+    .support-creator{padding:11px 12px}
+    .support-creator p{font-size:12px}
+    .support-points{gap:11px;margin-top:17px}
+    .support-points strong{font-size:12px}
+    .support-points p{font-size:11px}
+    .support-note{margin-top:16px;font-size:10px}
+    .support-pass{width:100%;max-width:262px;padding:11px 11px 14px;border-radius:19px}
+    .support-pass-head{font-size:8px}
+  }
 </style>
 </head>
 <body>
@@ -255,7 +316,10 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 4.8v14.4a1 1 0 0 0 1.53.85l11.3-7.2a1 1 0 0 0 0-1.7L8.03 3.95A1 1 0 0 0 6.5 4.8Z"/></svg></span>
       <span class="brand-name">影库</span>
     </a>
-    <span class="signature" aria-label="Ryanphotograph 署名">Ryanphotograph</span>
+    <div class="top-actions">
+      <span class="signature" aria-label="Ryanphotograph 署名">Ryanphotograph</span>
+      <a class="donate-entry" href="#support" aria-label="打赏影库创作者"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.9 13.4a4.4 4.4 0 0 1 0-6.3 4.6 4.6 0 0 1 6.4 0l.7.7.7-.7a4.6 4.6 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3L12 20.2Z"/></svg><span>打赏创作者</span></a>
+    </div>
   </header>
 
   <section class="hero" aria-labelledby="hero-title">
@@ -423,11 +487,37 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
     </div>
   </section>
 
+  <section class="support" id="support" aria-labelledby="support-title">
+    <div class="support-card">
+      <div class="support-copy">
+        <p class="support-kicker">04 / Support the maker · 打赏创作者</p>
+        <span class="support-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.9 13.4a4.4 4.4 0 0 1 0-6.3 4.6 4.6 0 0 1 6.4 0l.7.7.7-.7a4.6 4.6 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3L12 20.2Z"/></svg>自愿捐赠 · 金额随心</span>
+        <h2 id="support-title">喜欢这座影库，<span class="accent">请创作者喝杯咖啡。</span></h2>
+        <p class="support-lead">影库是免费工具，从产品构思、设计、开发到上线维护，都由 Ryan 一个人独立完成。如果它让你的观影时光更从容，欢迎扫码打赏，支持后续版本更新与更多优秀 App 的诞生。</p>
+        <div class="support-creator">
+          <span>ABOUT THE CREATOR / 关于创作者</span>
+          <p><strong>影库官网，以及网站上的所有 App，均由 Ryan 一个人独立制作并运营。</strong></p>
+        </div>
+        <ul class="support-points">
+          <li><span>01</span><div><strong>自愿捐赠，不影响免费使用</strong><p>金额随心，不设门槛；不影响任何下载、安装与功能使用。</p></div></li>
+          <li><span>02</span><div><strong>支持持续创作</strong><p>每一份心意，都将用于工具打磨、测试与网站维护，让好工具继续更新。</p></div></li>
+          <li><span>03</span><div><strong>扫码核对昵称</strong><p>微信扫码后请认准 Ryanphotograph，再确认捐赠金额。</p></div></li>
+        </ul>
+        <p class="support-note">捐赠是对独立创作者的支持与鼓励，不换取额外功能或权益。</p>
+      </div>
+      <figure class="support-pass">
+        <div class="support-pass-head"><span>SUPPORT PASS</span><span>自愿 · 随心</span></div>
+        <div class="support-qr"><img src="assets/wechat-donation.jpg" alt="影库创作者微信捐赠二维码，扫码后请认准 Ryanphotograph" width="828" height="1124" loading="lazy" decoding="async" /></div>
+        <figcaption>扫码支持影库创作者<strong>Ryanphotograph</strong></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="watermark-line"><span>Ryanphotograph</span></div>
     <div class="footer-base">
       <p>影库 · Windows 1.1.0 / Android 1.0.2 / macOS 1.0.2 / iOS 1.1.0</p>
-      <p>仅提供播放器与目录聚合，不托管视频 · <a href="SHA256SUMS.txt">校验文件</a> · © <span id="year"></span> Ryanphotograph</p>
+      <p>仅提供播放器与目录聚合，不托管视频 · <a class="footer-donate" href="#support">打赏创作者</a> · <a href="SHA256SUMS.txt">校验文件</a> · © <span id="year"></span> Ryanphotograph</p>
     </div>
   </footer>
 </div>
