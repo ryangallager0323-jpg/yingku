@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b0c10">
+<title>影库 · 已迁至新官网</title>
+<link rel="canonical" href="https://yingku-site.pages.dev/">
+<script>
+(function () {
+  var target = "https://yingku-site.pages.dev";
+  var base = "/yingku";
+  var p = location.pathname;
+  if (p === base || p === base + '/' || p === base + '/index.html' || p === base + '/404.html') {
+    p = '/';
+  } else if (p.indexOf(base + '/') === 0) {
+    p = p.slice(base.length);
+  } else {
+    p = '/';
+  }
+  while (p.indexOf('//') === 0) p = p.slice(1);
+  if (p.charAt(0) !== '/') p = '/' + p;
+  location.replace(target + p + location.search + location.hash);
+})();
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #0b0c10; color: #f7f3ec; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  main { width: min(100%, 520px); padding: 42px 34px; border: 1px solid #303746; border-radius: 24px; background: #151922; text-align: center; box-shadow: 0 22px 60px rgba(0,0,0,.12); }
+  .eyebrow { margin: 0 0 14px; color: #aab3c6; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+  h1 { margin: 0 0 12px; font-size: clamp(26px, 6vw, 36px); line-height: 1.25; letter-spacing: -.02em; }
+  p { margin: 0 0 26px; color: #aab3c6; font-size: 15px; line-height: 1.75; }
+  a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #e4b86a; color: #17130c; font-size: 15px; font-weight: 750; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #aab3c6; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">YINGKU · NEW HOME</p>
+  <h1>影库 已迁至新官网</h1>
+  <p>旧地址正在转往新的官方入口，请稍候。</p>
+  <a href="https://yingku-site.pages.dev/">前往影库新官网</a>
+</main>
+</body>
+</html>
