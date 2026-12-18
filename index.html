@@ -6,6 +6,7 @@
 <title>影库 · Windows / Android / macOS / iOS 四端下载</title>
 <meta name="description" content="影库四端下载：Windows PC、Android APK、macOS、iOS WebClip / PWA。全部下载入口一屏直达。" />
 <meta name="theme-color" content="#090a0d" />
+<link rel="preload" as="image" href="assets/wechat-donation.webp" type="image/webp" fetchpriority="high" />
 <style>
   :root{
     --bg:#08090c; --ink:#f5f0e8; --muted:#aaa8a4; --faint:#777980;
@@ -276,6 +277,7 @@
   .support-pass{position:relative;z-index:1;margin:0;padding:13px 13px 16px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:linear-gradient(160deg,rgba(255,247,234,.98),rgba(236,222,201,.94));color:#251d18;box-shadow:0 24px 45px -24px rgba(0,0,0,.65)}
   .support-pass-head{display:flex;justify-content:space-between;align-items:center;margin:1px 3px 10px;color:#7e5d49;font:700 8.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase}
   .support-qr{overflow:hidden;border-radius:13px;background:#fff;box-shadow:0 0 0 1px rgba(50,34,23,.08)}
+  .support-qr picture{display:block}
   .support-qr img{display:block;width:100%;height:auto}
   .support-pass figcaption{margin-top:11px;text-align:center;color:#655448;font-size:11px;line-height:1.6}
   .support-pass figcaption strong{display:block;margin-top:2px;color:#2e221b;font-size:11.5px;font-weight:750;letter-spacing:.04em}
@@ -481,9 +483,9 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
       <p>从发现到播放，一块屏幕全部就位。</p>
     </div>
     <div class="frames-grid">
-      <figure class="frame"><img src="assets/player.webp" alt="宽屏播放器：左侧画面，右侧常驻选集" loading="lazy" decoding="async" /><figcaption><span>01</span>宽屏播放器</figcaption></figure>
-      <figure class="frame"><img src="assets/caching.webp" alt="边下边放：底部状态条显示缓存进度" loading="lazy" decoding="async" /><figcaption><span>02</span>边下边放</figcaption></figure>
-      <figure class="frame"><img src="assets/detail.webp" alt="详情页：线路、选集、边下边放" loading="lazy" decoding="async" /><figcaption><span>03</span>线路与选集</figcaption></figure>
+      <figure class="frame"><img src="assets/player.webp" alt="宽屏播放器：左侧画面，右侧常驻选集" width="800" height="525" loading="lazy" decoding="async" /><figcaption><span>01</span>宽屏播放器</figcaption></figure>
+      <figure class="frame"><img src="assets/caching.webp" alt="边下边放：底部状态条显示缓存进度" width="800" height="525" loading="lazy" decoding="async" /><figcaption><span>02</span>边下边放</figcaption></figure>
+      <figure class="frame"><img src="assets/detail.webp" alt="详情页：线路、选集、边下边放" width="800" height="525" loading="lazy" decoding="async" /><figcaption><span>03</span>线路与选集</figcaption></figure>
     </div>
   </section>
 
@@ -507,7 +509,7 @@ unzip yingku.zip &amp;&amp; cp -R 影库.app /Applications/</code>
       </div>
       <figure class="support-pass">
         <div class="support-pass-head"><span>SUPPORT PASS</span><span>自愿 · 随心</span></div>
-        <div class="support-qr"><img src="assets/wechat-donation.jpg" alt="影库创作者微信捐赠二维码，扫码后请认准 Ryanphotograph" width="828" height="1124" loading="lazy" decoding="async" /></div>
+        <div class="support-qr"><picture><source srcset="assets/wechat-donation.webp" type="image/webp" /><img src="assets/wechat-donation.jpg" alt="影库创作者微信捐赠二维码，扫码后请认准 Ryanphotograph" width="640" height="869" loading="eager" fetchpriority="high" decoding="async" /></picture></div>
         <figcaption>扫码支持影库创作者<strong>Ryanphotograph</strong></figcaption>
       </figure>
     </div>
